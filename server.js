@@ -5,8 +5,12 @@ const path = require('path')
 const { getChatReply } = require('./lib/chat')
 const { captureLead } = require('./lib/leads')
 const { rateLimit } = require('./lib/rateLimit')
+const { visitLogger, readVisits } = require('./lib/visits')
+const { adminAuth } = require('./lib/adminAuth')
+const { readLeadsFromSheet } = require('./lib/sheets')
 
 const PUBLIC_DIR = path.join(__dirname, 'public')
+const ADMIN_DIR = path.join(__dirname, 'admin')
 
 // The bare domain is 301-redirected here so search engines see one canonical site.
 const CANONICAL_HOST = process.env.CANONICAL_HOST || 'www.pocketfullofhelp.com'
@@ -14,8 +18,9 @@ const BARE_HOST = CANONICAL_HOST.replace(/^www\./, '')
 
 const app = express()
 
-// Railway sits behind one proxy; this makes req.ip the visitor's real IP for rate limiting.
-app.set('trust proxy', 1)
+// Railway sits behind one proxy; this makes req.ip the visitor's real IP for rate
+// limiting and the visitor log. Override with TRUST_PROXY if the host differs (e.g. Hostinger).
+app.set('trust proxy', process.env.TRUST_PROXY ? Number(process.env.TRUST_PROXY) : 1)
 
 app.use((req, res, next) => {
   const host = (req.headers.host || '').split(':')[0].toLowerCase()
@@ -26,6 +31,33 @@ app.use((req, res, next) => {
 })
 
 app.use(express.json({ limit: '50kb' }))
+
+// ----- Admin (password-protected; disabled when ADMIN_PASSWORD is unset) -----
+app.get('/admin', adminAuth, (req, res) => res.sendFile(path.join(ADMIN_DIR, 'index.html')))
+
+app.get('/admin/api/visits', adminAuth, async (req, res) => {
+  try {
+    const days = Math.min(Math.max(Number(req.query.days) || 30, 1), 365)
+    res.json({ visits: await readVisits({ days }) })
+  } catch (err) {
+    console.error('Admin visits error:', err)
+    res.status(500).json({ error: 'Could not read visitor log.' })
+  }
+})
+
+app.get('/admin/api/leads', adminAuth, async (req, res) => {
+  try {
+    const leads = await readLeadsFromSheet()
+    if (leads === null) return res.json({ leads: [], notConfigured: true })
+    res.json({ leads })
+  } catch (err) {
+    console.error('Admin leads error:', err)
+    res.status(500).json({ error: 'Could not read leads from Google Sheets.' })
+  }
+})
+
+// ----- Public site -----
+app.use(visitLogger)
 express.static.mime.define({ 'image/avif': ['avif'], 'image/webp': ['webp'] })
 app.use(express.static(PUBLIC_DIR, { extensions: ['html'] }))
 

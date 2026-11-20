@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin | Pocket Full of Help</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #1B6FCB; --blue-pale: #EBF3FC; --blue-border: #BDDAF5;
+      --green: #2E8A52; --green-pale: #E8F5EE; --green-border: #A8D9BC;
+      --text: #1A2E1A; --text-2: #4A5E4A; --muted: #7A927A;
+      --bg: #F8FBF8; --surface: #FFFFFF; --border: #D8E8DC;
+      --danger: #B42318; --danger-pale: #FEF3F2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .bar { max-width: 1200px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .bar img { height: 40px; }
+    .bar h1 { font-size: 16px; font-weight: 600; margin-right: auto; }
+    .tabs { display: flex; gap: 4px; }
+    .tab { border: 1px solid var(--border); background: var(--surface); color: var(--text-2); padding: 8px 16px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; }
+    .tab[aria-selected="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+    main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 48px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+    .toolbar select, .toolbar input { font: inherit; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+    .toolbar input { flex: 1; min-width: 180px; }
+    .btn { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--blue-border); background: var(--blue-pale); color: var(--blue); cursor: pointer; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .stat small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .stat strong { display: block; font-size: 24px; margin-top: 4px; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
+    .card h2 { font-size: 14px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .toplist { list-style: none; padding: 8px 16px 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 24px; }
+    .toplist li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+    .toplist li span:last-child { font-variant-numeric: tabular-nums; color: var(--text-2); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; background: var(--bg); white-space: nowrap; }
+    td.nowrap { white-space: nowrap; }
+    td.ua { color: var(--muted); font-size: 12px; max-width: 280px; }
+    td a { color: var(--blue); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .pill.chat { background: var(--blue-pale); color: var(--blue); }
+    .pill.form { background: var(--green-pale); color: var(--green); }
+    .pill.err { background: var(--danger-pale); color: var(--danger); }
+    .notice { padding: 14px 16px; border-radius: 12px; background: var(--blue-pale); border: 1px solid var(--blue-border); color: var(--text-2); margin-bottom: 16px; }
+    .notice.error { background: var(--danger-pale); border-color: #FECDCA; color: var(--danger); }
+    .empty { padding: 24px 16px; color: var(--muted); text-align: center; }
+    [hidden] { display: none !important; }
+
+    /* Phones: rows become stacked cards */
+    @media (max-width: 720px) {
+      thead { display: none; }
+      table, tbody, tr, td { display: block; width: 100%; }
+      tr { padding: 10px 4px; border-bottom: 1px solid var(--border); }
+      td { border: 0; padding: 3px 12px; }
+      td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: 12px; }
+      td.ua { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <img src="/pocket%20full%20logo.png" alt="" />
+      <h1>Admin</h1>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-visitors" aria-selected="true" aria-controls="panel-visitors">Visitors</button>
+        <button class="tab" role="tab" id="tab-leads" aria-selected="false" aria-controls="panel-leads">Leads</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- VISITORS -->
+    <section id="panel-visitors" role="tabpanel" aria-labelledby="tab-visitors">
+      <div class="toolbar">
+        <select id="days" aria-label="Date range">
+          <option value="1">Last 24 hours</option>
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+        </select>
+        <input id="visitSearch" type="search" placeholder="Filter by city, IP, page…" aria-label="Filter visitors" />
+        <button class="btn" id="refreshVisits">Refresh</button>
+      </div>
+      <div id="visitError" class="notice error" hidden></div>
+      <div class="stats">
+        <div class="stat"><small>Page views</small><strong id="statViews">–</strong></div>
+        <div class="stat"><small>Unique visitors (IP)</small><strong id="statUnique">–</strong></div>
+        <div class="stat"><small>Today</small><strong id="statToday">–</strong></div>
+        <div class="stat"><small>Top city</small><strong id="statCity">–</strong></div>
+      </div>
+      <div class="card">
+        <h2>Top locations</h2>
+        <ul class="toplist" id="topLocations"></ul>
+      </div>
+      <div class="card">
+        <h2>Recent visits</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Time</th><th>Location</th><th>IP</th><th>Page</th><th>From</th><th>Device</th></tr></thead>
+            <tbody id="visitRows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="visitEmpty" hidden>No visits in this range yet.</div>
+      </div>
+    </section>
+
+    <!-- LEADS -->
+    <section id="panel-leads" role="tabpanel" aria-labelledby="tab-leads" hidden>
+      <div class="toolbar">
+        <select id="leadSource" aria-label="Lead source">
+          <option value="">All sources</option>
+          <option value="chat">Chatbot</option>
+          <option value="contact_form">Contact form</option>
+        </select>
+        <input id="leadSearch" type="search" placeholder="Search name, email, phone, notes…" aria-label="Search leads" />
+        <button class="btn" id="refreshLeads">Refresh</button>
+      </div>
+      <div id="leadNotice" class="notice" hidden></div>
+      <div class="stats">
+        <div class="stat"><small>Total leads</small><strong id="statLeads">–</strong></div>
+        <div class="stat"><small>From chatbot</small><strong id="statChat">–</strong></div>
+        <div class="stat"><small>From contact form</small><strong id="statForm">–</strong></div>
+        <div class="stat"><small>Last 7 days</small><strong id="statLeads7">–</strong></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>When</th><th>Source</th><th>Name</th><th>Phone</th><th>Email</th><th>Interested in</th><th>Notes</th></tr></thead>
+            <tbody id="leadRows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="leadEmpty" hidden>No leads yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Every value is inserted with textContent: visitor-supplied fields (user agent,
+    // referrer, chat notes) must never be interpreted as HTML.
+    const $ = id => document.getElementById(id);
+    let visits = [], leads = [];
+
+    function el(tag, text, attrs = {}) {
+      const n = document.createElement(tag);
+      if (text != null) n.textContent = text;
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      return n;
+    }
+    function cell(label, content, cls) {
+      const td = el('td', null, { 'data-label': label });
+      if (cls) td.className = cls;
+      if (content instanceof Node) td.appendChild(content); else td.textContent = content || '—';
+      return td;
+    }
+    const fmtTime = iso => new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    const place = v => [v.city, v.region, v.country].filter(Boolean).join(', ') || 'Unknown';
+    function device(ua) {
+      const os = /iPhone|iPad/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : '';
+      const br = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : '';
+      return [os, br].filter(Boolean).join(' · ') || ua.slice(0, 60);
+    }
+    function referrerHost(r) {
+      if (!r) return 'Direct';
+      try { const h = new URL(r).hostname.replace(/^www\./, ''); return h === 'pocketfullofhelp.com' ? 'Internal' : h; } catch { return r; }
+    }
+    async function getJSON(url) {
+      const res = await fetch(url, { cache: 'no-store' });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`);
+      return body;
+    }
+
+    // ----- Tabs -----
+    for (const tab of document.querySelectorAll('.tab')) {
+      tab.addEventListener('click', () => {
+        for (const t of document.querySelectorAll('.tab')) {
+          const on = t === tab;
+          t.setAttribute('aria-selected', on);
+          $(t.getAttribute('aria-controls')).hidden = !on;
+        }
+        if (tab.id === 'tab-leads' && !leads.loaded) loadLeads();
+      });
+    }
+
+    // ----- Visitors -----
+    async function loadVisits() {
+      $('visitError').hidden = true;
+      try {
+        visits = (await getJSON(`/admin/api/visits?days=${$('days').value}`)).visits;
+        renderVisits();
+      } catch (err) {
+        $('visitError').textContent = err.message;
+        $('visitError').hidden = false;
+      }
+    }
+    function renderVisits() {
+      const q = $('visitSearch').value.trim().toLowerCase();
+      const rows = q ? visits.filter(v => [place(v), v.ip, v.path, v.referrer].join(' ').toLowerCase().includes(q)) : visits;
+
+      const startOfDay = new Date(); startOfDay.setHours(0, 0, 0, 0);
+      $('statViews').textContent = rows.length.toLocaleString();
+      $('statUnique').textContent = new Set(rows.map(v => v.ip)).size.toLocaleString();
+      $('statToday').textContent = rows.filter(v => new Date(v.time) >= startOfDay).length.toLocaleString();
+
+      const byPlace = new Map();
+      for (const v of rows) {
+        const p = [v.city, v.region].filter(Boolean).join(', ') || v.country || 'Unknown';
+        if (!byPlace.has(p)) byPlace.set(p, new Set());
+        byPlace.get(p).add(v.ip);
+      }
+      const top = [...byPlace].map(([p, ips]) => [p, ips.size]).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      $('statCity').textContent = top[0] ? top[0][0] : '–';
+      $('topLocations').replaceChildren(...(top.length ? top.map(([p, n]) => {
+        const li = el('li'); li.append(el('span', p), el('span', `${n} visitor${n === 1 ? '' : 's'}`)); return li;
+      }) : [el('li', 'No data yet')]));
+
+      const shown = rows.slice(0, 500);
+      $('visitRows').replaceChildren(...shown.map(v => {
+        const tr = el('tr');
+        const pageCell = v.status === 404 ? (() => { const s = el('span'); s.append(el('span', v.path + ' '), el('span', '404', { class: 'pill err' })); return s; })() : v.path;
+        tr.append(
+          cell('Time', fmtTime(v.time), 'nowrap'),
+          cell('Location', place(v)),
+          cell('IP', v.ip, 'nowrap'),
+          cell('Page', pageCell),
+          cell('From', referrerHost(v.referrer)),
+          cell('Device', device(v.userAgent || ''), 'ua')
+        );
+        return tr;
+      }));
+      $('visitEmpty').hidden = rows.length > 0;
+    }
+    $('days').addEventListener('change', loadVisits);
+    $('visitSearch').addEventListener('input', renderVisits);
+    $('refreshVisits').addEventListener('click', loadVisits);
+
+    // ----- Leads -----
+    async function loadLeads() {
+      const notice = $('leadNotice');
+      notice.hidden = true; notice.classList.remove('error');
+      try {
+        const data = await getJSON('/admin/api/leads');
+        leads = data.leads; leads.loaded = true;
+        if (data.notConfigured) {
+          notice.textContent = 'Google Sheets is not connected yet, so leads cannot be shown here. Add the Google service account variables to the server.';
+          notice.hidden = false;
+        }
+        renderLeads();
+      } catch (err) {
+        notice.textContent = err.message;
+        notice.classList.add('error');
+        notice.hidden = false;
+      }
+    }
+    function renderLeads() {
+      const src = $('leadSource').value;
+      const q = $('leadSearch').value.trim().toLowerCase();
+      const rows = leads.filter(l => (!src || l.source === src) &&
+        (!q || [l.name, l.email, l.phone, l.service, l.notes].join(' ').toLowerCase().includes(q)));
+
+      const weekAgo = Date.now() - 7 * 864e5;
+      $('statLeads').textContent = leads.length;
+      $('statChat').textContent = leads.filter(l => l.source === 'chat').length;
+      $('statForm').textContent = leads.filter(l => l.source === 'contact_form').length;
+      $('statLeads7').textContent = leads.filter(l => Date.parse(l.timestamp) >= weekAgo).length;
+
+      $('leadRows').replaceChildren(...rows.map(l => {
+        const tr = el('tr');
+        const pill = l.source === 'chat' ? el('span', 'Chatbot', { class: 'pill chat' })
+                   : l.source === 'contact_form' ? el('span', 'Contact form', { class: 'pill form' })
+                   : el('span', l.source || '—', { class: 'pill' });
+        const phone = l.phone ? el('a', l.phone, { href: 'tel:' + l.phone.replace(/[^\d+]/g, '') }) : '';
+        const email = l.email ? el('a', l.email, { href: 'mailto:' + l.email }) : '';
+        tr.append(
+          cell('When', l.timestamp, 'nowrap'),
+          cell('Source', pill),
+          cell('Name', l.name),
+          cell('Phone', phone, 'nowrap'),
+          cell('Email', email),
+          cell('Interested in', l.service),
+          cell('Notes', l.notes)
+        );
+        return tr;
+      }));
+      $('leadEmpty').hidden = rows.length > 0;
+    }
+    $('leadSource').addEventListener('change', renderLeads);
+    $('leadSearch').addEventListener('input', renderLeads);
+    $('refreshLeads').addEventListener('click', loadLeads);
+
+    loadVisits();
+  </script>
+</body>
+</html>
