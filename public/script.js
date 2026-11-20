@@ -43,14 +43,9 @@ document.getElementById('contactForm').addEventListener('submit', async (e) => {
 
     if (!res.ok) throw new Error('Request failed');
 
-    btn.textContent = '✓ Message Sent!';
-    btn.style.background = 'linear-gradient(135deg, #10B981, #059669)';
-    setTimeout(() => {
-      btn.textContent = 'Send Message';
-      btn.style.background = '';
-      btn.disabled = false;
-      form.reset();
-    }, 3000);
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'contact_form_submit' });
+    window.location.href = '/thank-you';
   } catch (err) {
     console.error('Lead form error:', err);
     btn.textContent = 'Error — Please Call Tina';
@@ -129,6 +124,10 @@ async function sendToGPT(userMessage) {
 
   const data = await response.json();
   conversationHistory.push({ role: 'assistant', content: data.reply });
+  if (data.leadCaptured) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'chat_lead' });
+  }
   return data.reply;
 }
 

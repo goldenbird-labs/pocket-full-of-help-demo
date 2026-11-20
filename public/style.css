@@ -668,3 +668,23 @@ body::after {
   .hero-badge { font-size: 11px; padding: 6px 12px; }
   .btn { padding: 12px 18px; font-size: 14px; }
 }
+
+/* ===== SIMPLE PAGES (thank-you, 404) ===== */
+.simple-page {
+  min-height: 100vh; max-width: 620px; margin: 0 auto; padding: 48px 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 16px;
+}
+.simple-page-logo img { height: 72px; width: auto; display: block; margin-bottom: 8px; }
+.simple-page-icon {
+  width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--green-pale); color: var(--green); border: 2px solid var(--green-border);
+  font-size: 34px; font-weight: 700;
+}
+.simple-page-code {
+  font-family: 'Playfair Display', serif; font-size: 72px; font-weight: 700;
+  line-height: 1; color: var(--blue);
+}
+.simple-page p { color: var(--text-2); font-size: 17px; line-height: 1.6; }
+.simple-page p a { color: var(--blue); font-weight: 600; }
+.simple-page-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
