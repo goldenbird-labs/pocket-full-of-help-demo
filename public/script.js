@@ -20,6 +20,34 @@ mobileMenu.querySelectorAll('a').forEach(a =>
   })
 );
 
+// ===== NAV DROPDOWNS (Services / Areas) =====
+// Hover/focus opens them on desktop (CSS); click/tap toggles for touch screens.
+const dropdowns = document.querySelectorAll('.nav-dropdown');
+function closeDropdowns(except) {
+  dropdowns.forEach(d => {
+    if (d === except) return;
+    d.classList.remove('open');
+    d.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
+  });
+}
+dropdowns.forEach(d => {
+  const btn = d.querySelector('.nav-dropdown-toggle');
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = !d.classList.contains('open');
+    closeDropdowns(d);
+    d.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  });
+});
+document.addEventListener('click', () => closeDropdowns());
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const open = document.querySelector('.nav-dropdown.open');
+  closeDropdowns();
+  if (open) open.querySelector('.nav-dropdown-toggle').focus();
+});
+
 // ===== CONTACT FORM (homepage only) =====
 document.getElementById('contactForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();

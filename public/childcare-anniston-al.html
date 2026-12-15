@@ -154,7 +154,22 @@
       </a>
       <ul class="nav-links">
         <li><a href="/#about">About</a></li>
-        <li><a href="/#services">Services</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="menu-services">Services <span aria-hidden="true">▾</span></button>
+          <ul class="nav-submenu" id="menu-services">
+            <li><a href="/in-home-child-care">In-Home Child Care</a></li>
+            <li><a href="/errand-running-service">Errand Running</a></li>
+            <li><a href="/w2-tax-filing">W-2 Tax Filing</a></li>
+          </ul>
+        </li>
+        <li class="nav-dropdown is-current">
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="menu-areas">Areas <span aria-hidden="true">▾</span></button>
+          <ul class="nav-submenu" id="menu-areas">
+            <li><a href="/childcare-oxford-al">Childcare in Oxford</a></li>
+            <li><a href="/childcare-anniston-al" aria-current="page">Childcare in Anniston</a></li>
+            <li><a href="/childcare-weaver-al">Childcare in Weaver</a></li>
+          </ul>
+        </li>
         <li><a href="/#services">Rates</a></li>
         <li><a href="/#contact">Contact</a></li>
         <li>
@@ -170,7 +185,14 @@
     </div>
     <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
       <a href="/#about">About</a>
-      <a href="/#services">Services</a>
+      <span class="mobile-menu-label">Services</span>
+      <a href="/in-home-child-care" class="mobile-menu-sub">In-Home Child Care</a>
+      <a href="/errand-running-service" class="mobile-menu-sub">Errand Running</a>
+      <a href="/w2-tax-filing" class="mobile-menu-sub">W-2 Tax Filing</a>
+      <span class="mobile-menu-label">Areas we serve</span>
+      <a href="/childcare-oxford-al" class="mobile-menu-sub">Childcare in Oxford</a>
+      <a href="/childcare-anniston-al" class="mobile-menu-sub" aria-current="page">Childcare in Anniston</a>
+      <a href="/childcare-weaver-al" class="mobile-menu-sub">Childcare in Weaver</a>
       <a href="/#services">Rates</a>
       <a href="/#contact">Contact</a>
       <a href="tel:{{business.phoneDigits}}" class="mobile-menu-phone">

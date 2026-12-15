@@ -825,3 +825,37 @@ body::after {
 .aside-recognition img { width: 44px; height: 44px; flex-shrink: 0; }
 .aside-recognition span { font-size: 12px; color: var(--text-2); line-height: 1.4; }
 .aside-recognition strong { display: block; font-size: 13px; color: var(--text); }
+
+/* ===== NAV DROPDOWNS (Services / Areas) ===== */
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle {
+  background: none; border: 0; cursor: pointer; font: inherit;
+  font-size: 15px; font-weight: 500; color: var(--text-2); padding: 8px 0;
+  display: inline-flex; align-items: center; gap: 4px; transition: color 0.2s;
+}
+.nav-dropdown-toggle span { font-size: 11px; transition: transform 0.2s; }
+.nav-dropdown-toggle:hover, .nav-dropdown.is-current > .nav-dropdown-toggle { color: var(--blue); }
+.nav-dropdown-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
+.nav-submenu {
+  position: absolute; top: 100%; left: 50%; transform: translate(-50%, 6px);
+  min-width: 220px; list-style: none; padding: 8px; margin: 0;
+  background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+  box-shadow: var(--shadow); opacity: 0; visibility: hidden;
+  transition: opacity 0.15s, transform 0.15s, visibility 0.15s; z-index: 1001;
+}
+/* invisible bridge so the menu doesn't close while the pointer moves down to it */
+.nav-submenu::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.nav-dropdown:hover .nav-submenu, .nav-dropdown:focus-within .nav-submenu, .nav-dropdown.open .nav-submenu {
+  opacity: 1; visibility: visible; transform: translate(-50%, 0);
+}
+.nav-dropdown:hover .nav-dropdown-toggle span, .nav-dropdown.open .nav-dropdown-toggle span { transform: rotate(180deg); }
+.nav-submenu a { display: block; padding: 10px 14px; border-radius: 10px; white-space: nowrap; font-size: 15px; }
+.nav-submenu a:hover, .nav-submenu a:focus-visible { background: var(--blue-pale); color: var(--blue); }
+.nav-submenu a[aria-current="page"] { background: var(--green-pale); color: var(--green-dark); font-weight: 600; }
+
+.mobile-menu-label {
+  padding: 14px 0 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+}
+.mobile-menu a.mobile-menu-sub { padding-left: 14px; }
+.mobile-menu a[aria-current="page"] { color: var(--green-dark); font-weight: 700; }
