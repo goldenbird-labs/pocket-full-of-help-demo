@@ -11,58 +11,98 @@
   <style>
     :root {
       --blue: #1B6FCB; --blue-pale: #EBF3FC; --blue-border: #BDDAF5;
-      --green: #2E8A52; --green-pale: #E8F5EE; --green-border: #A8D9BC;
+      --green: #2E8A52; --green-dark: #1F6B3D; --green-pale: #E8F5EE;
       --text: #1A2E1A; --text-2: #4A5E4A; --muted: #7A927A;
       --bg: #F8FBF8; --surface: #FFFFFF; --border: #D8E8DC;
-      --danger: #B42318; --danger-pale: #FEF3F2;
+      --danger: #B42318; --danger-pale: #FEF3F2; --warn-pale: #FFFAEB; --warn-border: #FEDF89;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
     header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
-    .bar { max-width: 1200px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .bar { max-width: 1200px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .bar img { height: 40px; }
-    .bar h1 { font-size: 16px; font-weight: 600; margin-right: auto; }
-    .tabs { display: flex; gap: 4px; }
-    .tab { border: 1px solid var(--border); background: var(--surface); color: var(--text-2); padding: 8px 16px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; }
+    .who { margin-right: auto; display: flex; flex-direction: column; }
+    .who strong { font-size: 15px; }
+    .who span { font-size: 12px; color: var(--muted); }
+    .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .tab { border: 1px solid var(--border); background: var(--surface); color: var(--text-2); padding: 8px 14px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; }
     .tab[aria-selected="true"] { background: var(--green); border-color: var(--green); color: #fff; }
-    main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 48px; }
+    .link-btn { background: none; border: 0; font: inherit; color: var(--blue); cursor: pointer; font-weight: 600; padding: 8px 4px; }
+    main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 64px; }
+    h2.panel-title { font-size: 20px; margin-bottom: 4px; }
+    .panel-sub { color: var(--text-2); margin-bottom: 16px; }
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
-    .toolbar select, .toolbar input { font: inherit; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
-    .toolbar input { flex: 1; min-width: 180px; }
-    .btn { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--blue-border); background: var(--blue-pale); color: var(--blue); cursor: pointer; }
+    select, input, textarea { font: inherit; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+    textarea { width: 100%; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+    .toolbar input[type=search] { flex: 1; min-width: 180px; }
+    .btn { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--blue-border); background: var(--blue-pale); color: var(--blue); cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn.primary { background: var(--green); border-color: var(--green); color: #fff; padding: 10px 20px; }
+    .btn.primary:hover { background: var(--green-dark); }
+    .btn:disabled { opacity: .6; cursor: default; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
     .stat small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
     .stat strong { display: block; font-size: 24px; margin-top: 4px; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
-    .card h2 { font-size: 14px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .card > h3 { font-size: 15px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .card-body { padding: 16px; }
+    .card-help { color: var(--muted); font-size: 13px; margin-top: -6px; margin-bottom: 14px; }
     .toplist { list-style: none; padding: 8px 16px 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 24px; }
     .toplist li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
-    .toplist li span:last-child { font-variant-numeric: tabular-nums; color: var(--text-2); }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; background: var(--bg); white-space: nowrap; }
     td.nowrap { white-space: nowrap; }
-    td.ua { color: var(--muted); font-size: 12px; max-width: 280px; }
+    td.small { color: var(--muted); font-size: 12px; max-width: 280px; }
+    td.notes { max-width: 360px; white-space: pre-wrap; }
     td a { color: var(--blue); }
     .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
     .pill.chat { background: var(--blue-pale); color: var(--blue); }
     .pill.form { background: var(--green-pale); color: var(--green); }
     .pill.err { background: var(--danger-pale); color: var(--danger); }
-    .notice { padding: 14px 16px; border-radius: 12px; background: var(--blue-pale); border: 1px solid var(--blue-border); color: var(--text-2); margin-bottom: 16px; }
+    select.status-new { background: var(--warn-pale); border-color: var(--warn-border); font-weight: 600; }
+    .notice { padding: 12px 16px; border-radius: 12px; background: var(--blue-pale); border: 1px solid var(--blue-border); color: var(--text-2); margin-bottom: 16px; }
     .notice.error { background: var(--danger-pale); border-color: #FECDCA; color: var(--danger); }
+    .notice.warn { background: var(--warn-pale); border-color: var(--warn-border); color: #93370D; }
+    .notice.ok { background: var(--green-pale); border-color: #A8D9BC; color: var(--green-dark); }
     .empty { padding: 24px 16px; color: var(--muted); text-align: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 20px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+    .field input:not([type=checkbox]), .field select { width: 100%; }
+    .field .help { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+    .check input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--green); }
+    .check span { font-size: 14px; }
+    .check small { display: block; color: var(--muted); font-size: 12px; }
+    .range { display: flex; align-items: center; gap: 8px; }
+    .range input { width: 100%; }
+    .range span { color: var(--muted); }
+    .money { position: relative; flex: 1; }
+    .money::before { content: '$'; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .money input { padding-left: 22px; }
+    .savebar { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 12px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 0 -16px; }
+    .savebar .msg { font-size: 14px; }
+    .savebar .msg.ok { color: var(--green-dark); font-weight: 600; }
+    .savebar .msg.error { color: var(--danger); font-weight: 600; }
+    .seo-row { padding: 14px 16px; border-bottom: 1px solid var(--border); display: grid; gap: 8px; }
+    .seo-row:last-child { border-bottom: 0; }
+    .seo-row a { color: var(--blue); font-weight: 600; }
+    .count { font-size: 12px; color: var(--muted); text-align: right; }
+    .count.over { color: var(--danger); font-weight: 600; }
+    .redirect-row { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
     [hidden] { display: none !important; }
-
-    /* Phones: rows become stacked cards */
     @media (max-width: 720px) {
-      thead { display: none; }
-      table, tbody, tr, td { display: block; width: 100%; }
-      tr { padding: 10px 4px; border-bottom: 1px solid var(--border); }
-      td { border: 0; padding: 3px 12px; }
+      .leads-table thead, .visits-table thead { display: none; }
+      .leads-table, .leads-table tbody, .leads-table tr, .leads-table td,
+      .visits-table, .visits-table tbody, .visits-table tr, .visits-table td { display: block; width: 100%; }
+      .leads-table tr, .visits-table tr { padding: 10px 4px; border-bottom: 1px solid var(--border); }
+      .leads-table td, .visits-table td { border: 0; padding: 3px 12px; max-width: none; }
       td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: 12px; }
-      td.ua { max-width: none; }
+      .redirect-row { grid-template-columns: 1fr auto; }
+      .redirect-row .arrow { display: none; }
     }
   </style>
 </head>
@@ -70,17 +110,57 @@
   <header>
     <div class="bar">
       <img src="/pocket%20full%20logo.png" alt="" />
-      <h1>Admin</h1>
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" id="tab-visitors" aria-selected="true" aria-controls="panel-visitors">Visitors</button>
-        <button class="tab" role="tab" id="tab-leads" aria-selected="false" aria-controls="panel-leads">Leads</button>
-      </div>
+      <div class="who"><strong>Website admin</strong><span id="whoami"></span></div>
+      <nav class="tabs" role="tablist" id="tabs"></nav>
+      <a class="link-btn" href="/" target="_blank" rel="noopener">View site ↗</a>
+      <button class="link-btn" id="logout">Log out</button>
     </div>
   </header>
 
   <main>
+    <div class="notice warn" id="storageWarn" hidden>
+      Storage isn't persistent: leads, visits and settings saved here will be lost on the next deploy. Attach a Railway Volume (or set <span class="mono">DATA_DIR</span>) before going live.
+    </div>
+
+    <!-- LEADS -->
+    <section id="panel-leads" role="tabpanel" hidden>
+      <h2 class="panel-title">Leads</h2>
+      <p class="panel-sub">Everyone who filled out the contact form or left their details with the chatbot.</p>
+      <div class="toolbar">
+        <select id="leadSource" aria-label="Lead source">
+          <option value="">All sources</option>
+          <option value="chat">Chatbot</option>
+          <option value="contact_form">Contact form</option>
+        </select>
+        <select id="leadStatusFilter" aria-label="Status">
+          <option value="">Any status</option>
+        </select>
+        <input id="leadSearch" type="search" placeholder="Search name, email, phone, message…" aria-label="Search leads" />
+        <button class="btn" id="refreshLeads">Refresh</button>
+        <a class="btn" href="/admin/api/leads.csv">Download CSV</a>
+      </div>
+      <div id="leadNotice" class="notice error" hidden></div>
+      <div class="stats">
+        <div class="stat"><small>New (not contacted)</small><strong id="statNew">–</strong></div>
+        <div class="stat"><small>Total leads</small><strong id="statLeads">–</strong></div>
+        <div class="stat"><small>From chatbot</small><strong id="statChat">–</strong></div>
+        <div class="stat"><small>Last 7 days</small><strong id="statLeads7">–</strong></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="leads-table">
+            <thead><tr><th>Received</th><th>Status</th><th>Source</th><th>Name</th><th>Phone</th><th>Email</th><th>Interested in</th><th>Message / notes</th></tr></thead>
+            <tbody id="leadRows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="leadEmpty" hidden>No leads yet.</div>
+      </div>
+    </section>
+
     <!-- VISITORS -->
-    <section id="panel-visitors" role="tabpanel" aria-labelledby="tab-visitors">
+    <section id="panel-visitors" role="tabpanel" hidden>
+      <h2 class="panel-title">Visitors</h2>
+      <p class="panel-sub">Page views on the website, with each visitor's approximate location.</p>
       <div class="toolbar">
         <select id="days" aria-label="Date range">
           <option value="1">Last 24 hours</option>
@@ -98,14 +178,11 @@
         <div class="stat"><small>Today</small><strong id="statToday">–</strong></div>
         <div class="stat"><small>Top city</small><strong id="statCity">–</strong></div>
       </div>
+      <div class="card"><h3>Top locations</h3><ul class="toplist" id="topLocations"></ul></div>
       <div class="card">
-        <h2>Top locations</h2>
-        <ul class="toplist" id="topLocations"></ul>
-      </div>
-      <div class="card">
-        <h2>Recent visits</h2>
+        <h3>Recent visits</h3>
         <div class="table-wrap">
-          <table>
+          <table class="visits-table">
             <thead><tr><th>Time</th><th>Location</th><th>IP</th><th>Page</th><th>From</th><th>Device</th></tr></thead>
             <tbody id="visitRows"></tbody>
           </table>
@@ -114,41 +191,96 @@
       </div>
     </section>
 
-    <!-- LEADS -->
-    <section id="panel-leads" role="tabpanel" aria-labelledby="tab-leads" hidden>
-      <div class="toolbar">
-        <select id="leadSource" aria-label="Lead source">
-          <option value="">All sources</option>
-          <option value="chat">Chatbot</option>
-          <option value="contact_form">Contact form</option>
-        </select>
-        <input id="leadSearch" type="search" placeholder="Search name, email, phone, notes…" aria-label="Search leads" />
-        <button class="btn" id="refreshLeads">Refresh</button>
-      </div>
-      <div id="leadNotice" class="notice" hidden></div>
-      <div class="stats">
-        <div class="stat"><small>Total leads</small><strong id="statLeads">–</strong></div>
-        <div class="stat"><small>From chatbot</small><strong id="statChat">–</strong></div>
-        <div class="stat"><small>From contact form</small><strong id="statForm">–</strong></div>
-        <div class="stat"><small>Last 7 days</small><strong id="statLeads7">–</strong></div>
-      </div>
-      <div class="card">
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>When</th><th>Source</th><th>Name</th><th>Phone</th><th>Email</th><th>Interested in</th><th>Notes</th></tr></thead>
-            <tbody id="leadRows"></tbody>
-          </table>
+    <!-- BUSINESS & RATES -->
+    <section id="panel-business" role="tabpanel" hidden>
+      <h2 class="panel-title">Business info &amp; rates</h2>
+      <p class="panel-sub">Changes appear on every page of the website and in the "Ask Tina" chatbot as soon as you save.</p>
+      <form id="businessForm" novalidate>
+        <div class="card"><h3>Rates (per hour unless noted)</h3><div class="card-body grid">
+          <div class="field"><label>Childcare — 1 child</label><div class="range"><div class="money"><input type="number" step="0.5" min="0" name="rates.childcareOne.min" aria-label="Childcare 1 child from" /></div><span>to</span><div class="money"><input type="number" step="0.5" min="0" name="rates.childcareOne.max" aria-label="Childcare 1 child to" /></div></div></div>
+          <div class="field"><label>Childcare — 2 children</label><div class="range"><div class="money"><input type="number" step="0.5" min="0" name="rates.childcareTwo.min" aria-label="Childcare 2 children from" /></div><span>to</span><div class="money"><input type="number" step="0.5" min="0" name="rates.childcareTwo.max" aria-label="Childcare 2 children to" /></div></div></div>
+          <div class="field"><label>Errand running</label><div class="range"><div class="money"><input type="number" step="0.5" min="0" name="rates.errands.min" aria-label="Errands from" /></div><span>to</span><div class="money"><input type="number" step="0.5" min="0" name="rates.errands.max" aria-label="Errands to" /></div></div></div>
+          <div class="field"><label>Tax preparation (flat fee, W-2)</label><div class="range"><div class="money"><input type="number" step="1" min="0" name="rates.tax.min" aria-label="Tax prep from" /></div><span>to</span><div class="money"><input type="number" step="1" min="0" name="rates.tax.max" aria-label="Tax prep to" /></div></div><div class="help">Set "from" and "to" the same to show a single price.</div></div>
+        </div></div>
+
+        <div class="card"><h3>Childcare details</h3><div class="card-body grid">
+          <div class="field"><label for="f-maxHours">Maximum hours per day</label><input id="f-maxHours" type="number" min="1" max="24" name="childcare.maxHours" /><div class="help">Used on the childcare pages (e.g. "up to 8 hours per day").</div></div>
+          <div class="field"><label for="f-ages">Ages cared for</label><input id="f-ages" name="childcare.ages" placeholder="e.g. Newborns to age 2" /><div class="help">Shown on the homepage. Leave empty to hide.</div></div>
+          <div class="field"><label>&nbsp;</label><label class="check"><input type="checkbox" name="childcare.dropoff" /><span>I offer drop-off &amp; pick-up<small>Shows or hides the drop-off/pick-up sentences on the childcare and errand pages.</small></span></label></div>
+        </div></div>
+
+        <div class="card"><h3>Contact &amp; hours</h3><div class="card-body grid">
+          <div class="field"><label for="f-phone">Phone (call or text)</label><input id="f-phone" name="business.phone" inputmode="tel" /></div>
+          <div class="field"><label for="f-wa">WhatsApp</label><input id="f-wa" name="business.whatsapp" inputmode="tel" /></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="business.email" type="email" /></div>
+          <div class="field"><label for="f-hours">Hours</label><input id="f-hours" name="business.hours" /><div class="help">e.g. Monday – Sunday, 8:00am – 10:00pm</div></div>
+          <div class="field"><label for="f-hoursShort">Hours (short)</label><input id="f-hoursShort" name="business.hoursShort" /><div class="help">Shown at the top of the homepage, e.g. 8am–10pm</div></div>
+          <div class="field"><label>&nbsp;</label><label class="check"><input type="checkbox" name="business.emergency" /><span>Available for emergencies<small>Shows "Available for emergencies" on the site.</small></span></label></div>
+          <div class="field" style="grid-column: 1 / -1"><label for="f-areas">Service areas</label><input id="f-areas" name="business.serviceAreas" /><div class="help">Comma-separated, e.g. Oxford, Anniston, Weaver. The site adds "&amp; nearby Eastern AL".</div></div>
+        </div></div>
+
+        <div class="card"><h3>Recognition</h3><div class="card-body grid">
+          <div class="field" style="grid-column: 1 / -1"><label for="f-feature">Influential Women feature link</label><input id="f-feature" name="recognition.url" type="url" placeholder="https://influentialwomen.com/…" /><div class="help">Where the "Featured in Influential Women" badge links to.</div></div>
+        </div></div>
+
+        <div class="savebar">
+          <button class="btn primary" type="submit">Save changes</button>
+          <span class="msg" id="businessMsg" role="status"></span>
         </div>
-        <div class="empty" id="leadEmpty" hidden>No leads yet.</div>
-      </div>
+      </form>
+    </section>
+
+    <!-- SEO & TRACKING -->
+    <section id="panel-seo" role="tabpanel" hidden>
+      <h2 class="panel-title">SEO &amp; tracking</h2>
+      <p class="panel-sub">Page titles and descriptions, tracking codes and redirects. Changes go live immediately.</p>
+
+      <form id="seoForm" class="card" novalidate>
+        <h3>Page titles &amp; meta descriptions</h3>
+        <div class="card-body" style="padding-bottom:0"><p class="card-help">Leave a field empty to use the page's built-in text (shown in grey). Aim for titles under 60 characters and descriptions under 160.</p></div>
+        <div id="seoRows"></div>
+        <div class="savebar" style="margin:0">
+          <button class="btn primary" type="submit">Save titles &amp; descriptions</button>
+          <span class="msg" id="seoMsg" role="status"></span>
+        </div>
+      </form>
+
+      <form id="trackingForm" class="card" novalidate>
+        <h3>Tracking codes</h3>
+        <div class="card-body grid">
+          <div class="field"><label for="t-gtm">Google Tag Manager container ID</label><input id="t-gtm" class="mono" name="tracking.gtmId" placeholder="GTM-XXXXXXX" /><div class="help">Leave empty to remove GTM from the site.</div></div>
+          <div class="field"><label for="t-clarity">Microsoft Clarity project ID</label><input id="t-clarity" class="mono" name="tracking.clarityId" /><div class="help">The chat window and contact form are always masked in recordings.</div></div>
+          <div class="field"><label for="t-verify">Google Search Console verification code</label><input id="t-verify" class="mono" name="tracking.googleVerification" /><div class="help">Just the code from the content="…" part, not the whole tag.</div></div>
+          <div class="field" style="grid-column: 1 / -1"><label for="t-head">Extra code before &lt;/head&gt; (all pages)</label><textarea id="t-head" class="mono" rows="5" name="tracking.headHtml" spellcheck="false" placeholder="<script>…</script> or <meta …>"></textarea></div>
+          <div class="field" style="grid-column: 1 / -1"><label for="t-body">Extra code before &lt;/body&gt; (all pages)</label><textarea id="t-body" class="mono" rows="5" name="tracking.bodyHtml" spellcheck="false"></textarea><div class="help">Prefer adding tags inside GTM. Code here runs on every page exactly as written, so only paste code from a trusted source.</div></div>
+        </div>
+        <div class="savebar" style="margin:0">
+          <button class="btn primary" type="submit">Save tracking codes</button>
+          <span class="msg" id="trackingMsg" role="status"></span>
+        </div>
+      </form>
+
+      <form id="redirectForm" class="card" novalidate>
+        <h3>Redirects (301)</h3>
+        <div class="card-body">
+          <p class="card-help">Send an old URL to a new one, e.g. <span class="mono">/old-page</span> → <span class="mono">/in-home-child-care</span>.</p>
+          <div id="redirectRows"></div>
+          <button class="btn" type="button" id="addRedirect">+ Add redirect</button>
+        </div>
+        <div class="savebar" style="margin:0">
+          <button class="btn primary" type="submit">Save redirects</button>
+          <span class="msg" id="redirectMsg" role="status"></span>
+        </div>
+      </form>
+
+      <div class="notice">The sitemap (<a href="/sitemap.xml" target="_blank">/sitemap.xml</a>) and robots.txt are managed in the code. Ask Akash to add new pages.</div>
     </section>
   </main>
 
   <script>
-    // Every value is inserted with textContent: visitor-supplied fields (user agent,
-    // referrer, chat notes) must never be interpreted as HTML.
+    // All visitor-supplied values are inserted with textContent, never as HTML.
     const $ = id => document.getElementById(id);
-    let visits = [], leads = [];
+    let me, settings, seoPages = [], visits = [], leads = [], statuses = [];
 
     function el(tag, text, attrs = {}) {
       const n = document.createElement(tag);
@@ -162,7 +294,119 @@
       if (content instanceof Node) td.appendChild(content); else td.textContent = content || '—';
       return td;
     }
+    async function api(url, opts = {}) {
+      const res = await fetch(url, { cache: 'no-store', ...opts, headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) } });
+      if (res.status === 401) { location.href = '/admin/login'; throw new Error('Logged out'); }
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`);
+      return body;
+    }
     const fmtTime = iso => new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    function setMsg(id, text, kind) { const m = $(id); m.textContent = text; m.className = 'msg ' + (kind || ''); }
+
+    // ---------- tabs ----------
+    const TABS = [
+      { id: 'leads', label: 'Leads', show: () => me.canSeeLeads, load: loadLeads },
+      { id: 'visitors', label: 'Visitors', show: () => true, load: loadVisits },
+      { id: 'business', label: 'Business & rates', show: () => me.canEdit.rates, load: loadSettings },
+      { id: 'seo', label: 'SEO & tracking', show: () => me.canEdit.seo, load: loadSettings }
+    ];
+    const loaded = new Set();
+    function showTab(id) {
+      for (const t of TABS) {
+        const btn = $('tab-' + t.id);
+        if (btn) btn.setAttribute('aria-selected', t.id === id);
+        $('panel-' + t.id).hidden = t.id !== id;
+      }
+      try { localStorage.setItem('pfh-admin-tab', id); } catch {}
+      const t = TABS.find(t => t.id === id);
+      if (!loaded.has(id)) { loaded.add(id); t.load(); }
+    }
+
+    async function init() {
+      me = await api('/admin/api/me');
+      $('whoami').textContent = `Logged in as ${me.label}`;
+      $('storageWarn').hidden = me.persistentStorage || me.role !== 'admin';
+      const visible = TABS.filter(t => t.show());
+      for (const t of visible) {
+        const b = el('button', t.label, { class: 'tab', role: 'tab', id: 'tab-' + t.id, 'aria-controls': 'panel-' + t.id });
+        b.addEventListener('click', () => showTab(t.id));
+        $('tabs').appendChild(b);
+      }
+      let saved; try { saved = localStorage.getItem('pfh-admin-tab'); } catch {}
+      showTab(visible.some(t => t.id === saved) ? saved : visible[0].id);
+    }
+
+    $('logout').addEventListener('click', async () => {
+      await fetch('/admin/logout', { method: 'POST' });
+      location.href = '/admin/login';
+    });
+
+    // ---------- leads ----------
+    async function loadLeads() {
+      $('leadNotice').hidden = true;
+      try {
+        const data = await api('/admin/api/leads');
+        leads = data.leads; statuses = data.statuses;
+        const f = $('leadStatusFilter');
+        if (f.options.length === 1) for (const s of statuses) f.appendChild(el('option', s[0].toUpperCase() + s.slice(1), { value: s }));
+        renderLeads();
+      } catch (err) {
+        $('leadNotice').textContent = err.message; $('leadNotice').hidden = false;
+      }
+    }
+    function renderLeads() {
+      const src = $('leadSource').value, st = $('leadStatusFilter').value;
+      const q = $('leadSearch').value.trim().toLowerCase();
+      const rows = leads.filter(l => (!src || l.source === src) && (!st || l.status === st) &&
+        (!q || [l.name, l.email, l.phone, l.service_interest, l.notes].join(' ').toLowerCase().includes(q)));
+
+      const weekAgo = Date.now() - 7 * 864e5;
+      $('statNew').textContent = leads.filter(l => l.status === 'new').length;
+      $('statLeads').textContent = leads.length;
+      $('statChat').textContent = leads.filter(l => l.source === 'chat').length;
+      $('statLeads7').textContent = leads.filter(l => Date.parse(l.createdAt) >= weekAgo).length;
+
+      $('leadRows').replaceChildren(...rows.map(l => {
+        const tr = el('tr');
+        const sel = el('select', null, { 'aria-label': 'Status for ' + (l.name || 'lead') });
+        for (const s of statuses) sel.appendChild(el('option', s[0].toUpperCase() + s.slice(1), { value: s }));
+        sel.value = l.status;
+        sel.className = 'status-' + l.status;
+        sel.addEventListener('change', async () => {
+          const prev = l.status;
+          sel.disabled = true;
+          try {
+            const { lead } = await api('/admin/api/leads/' + encodeURIComponent(l.id), { method: 'PATCH', body: JSON.stringify({ status: sel.value }) });
+            Object.assign(l, lead); sel.className = 'status-' + l.status;
+            $('statNew').textContent = leads.filter(x => x.status === 'new').length;
+          } catch (err) {
+            sel.value = prev; alert(err.message);
+          } finally { sel.disabled = false; }
+        });
+        const pill = l.source === 'chat' ? el('span', 'Chatbot', { class: 'pill chat' }) : el('span', 'Contact form', { class: 'pill form' });
+        const phone = l.phone ? el('a', l.phone, { href: 'tel:' + l.phone.replace(/[^\d+]/g, '') }) : '';
+        const email = l.email ? el('a', l.email, { href: 'mailto:' + l.email }) : '';
+        tr.append(
+          cell('Received', fmtTime(l.createdAt), 'nowrap'),
+          cell('Status', sel),
+          cell('Source', pill),
+          cell('Name', l.name),
+          cell('Phone', phone, 'nowrap'),
+          cell('Email', email),
+          cell('Interested in', l.service_interest),
+          cell('Message', l.notes, 'notes')
+        );
+        return tr;
+      }));
+      $('leadEmpty').hidden = rows.length > 0;
+    }
+    $('leadSource').addEventListener('change', renderLeads);
+    $('leadStatusFilter').addEventListener('change', renderLeads);
+    $('leadSearch').addEventListener('input', renderLeads);
+    $('refreshLeads').addEventListener('click', loadLeads);
+
+    // ---------- visitors ----------
     const place = v => [v.city, v.region, v.country].filter(Boolean).join(', ') || 'Unknown';
     function device(ua) {
       const os = /iPhone|iPad/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : '';
@@ -173,45 +417,20 @@
       if (!r) return 'Direct';
       try { const h = new URL(r).hostname.replace(/^www\./, ''); return h === 'pocketfullofhelp.com' ? 'Internal' : h; } catch { return r; }
     }
-    async function getJSON(url) {
-      const res = await fetch(url, { cache: 'no-store' });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`);
-      return body;
-    }
-
-    // ----- Tabs -----
-    for (const tab of document.querySelectorAll('.tab')) {
-      tab.addEventListener('click', () => {
-        for (const t of document.querySelectorAll('.tab')) {
-          const on = t === tab;
-          t.setAttribute('aria-selected', on);
-          $(t.getAttribute('aria-controls')).hidden = !on;
-        }
-        if (tab.id === 'tab-leads' && !leads.loaded) loadLeads();
-      });
-    }
-
-    // ----- Visitors -----
     async function loadVisits() {
       $('visitError').hidden = true;
       try {
-        visits = (await getJSON(`/admin/api/visits?days=${$('days').value}`)).visits;
+        visits = (await api(`/admin/api/visits?days=${$('days').value}`)).visits;
         renderVisits();
-      } catch (err) {
-        $('visitError').textContent = err.message;
-        $('visitError').hidden = false;
-      }
+      } catch (err) { $('visitError').textContent = err.message; $('visitError').hidden = false; }
     }
     function renderVisits() {
       const q = $('visitSearch').value.trim().toLowerCase();
       const rows = q ? visits.filter(v => [place(v), v.ip, v.path, v.referrer].join(' ').toLowerCase().includes(q)) : visits;
-
       const startOfDay = new Date(); startOfDay.setHours(0, 0, 0, 0);
       $('statViews').textContent = rows.length.toLocaleString();
       $('statUnique').textContent = new Set(rows.map(v => v.ip)).size.toLocaleString();
       $('statToday').textContent = rows.filter(v => new Date(v.time) >= startOfDay).length.toLocaleString();
-
       const byPlace = new Map();
       for (const v of rows) {
         const p = [v.city, v.region].filter(Boolean).join(', ') || v.country || 'Unknown';
@@ -220,22 +439,12 @@
       }
       const top = [...byPlace].map(([p, ips]) => [p, ips.size]).sort((a, b) => b[1] - a[1]).slice(0, 10);
       $('statCity').textContent = top[0] ? top[0][0] : '–';
-      $('topLocations').replaceChildren(...(top.length ? top.map(([p, n]) => {
-        const li = el('li'); li.append(el('span', p), el('span', `${n} visitor${n === 1 ? '' : 's'}`)); return li;
-      }) : [el('li', 'No data yet')]));
-
-      const shown = rows.slice(0, 500);
-      $('visitRows').replaceChildren(...shown.map(v => {
+      $('topLocations').replaceChildren(...(top.length ? top.map(([p, n]) => { const li = el('li'); li.append(el('span', p), el('span', `${n} visitor${n === 1 ? '' : 's'}`)); return li; }) : [el('li', 'No data yet')]));
+      $('visitRows').replaceChildren(...rows.slice(0, 500).map(v => {
         const tr = el('tr');
-        const pageCell = v.status === 404 ? (() => { const s = el('span'); s.append(el('span', v.path + ' '), el('span', '404', { class: 'pill err' })); return s; })() : v.path;
-        tr.append(
-          cell('Time', fmtTime(v.time), 'nowrap'),
-          cell('Location', place(v)),
-          cell('IP', v.ip, 'nowrap'),
-          cell('Page', pageCell),
-          cell('From', referrerHost(v.referrer)),
-          cell('Device', device(v.userAgent || ''), 'ua')
-        );
+        const page = v.status === 404 ? (() => { const s = el('span'); s.append(el('span', v.path + ' '), el('span', '404', { class: 'pill err' })); return s; })() : v.path;
+        tr.append(cell('Time', fmtTime(v.time), 'nowrap'), cell('Location', place(v)), cell('IP', v.ip, 'nowrap'),
+          cell('Page', page), cell('From', referrerHost(v.referrer)), cell('Device', device(v.userAgent || ''), 'small'));
         return tr;
       }));
       $('visitEmpty').hidden = rows.length > 0;
@@ -244,61 +453,119 @@
     $('visitSearch').addEventListener('input', renderVisits);
     $('refreshVisits').addEventListener('click', loadVisits);
 
-    // ----- Leads -----
-    async function loadLeads() {
-      const notice = $('leadNotice');
-      notice.hidden = true; notice.classList.remove('error');
-      try {
-        const data = await getJSON('/admin/api/leads');
-        leads = data.leads; leads.loaded = true;
-        if (data.notConfigured) {
-          notice.textContent = 'Google Sheets is not connected yet, so leads cannot be shown here. Add the Google service account variables to the server.';
-          notice.hidden = false;
-        }
-        renderLeads();
-      } catch (err) {
-        notice.textContent = err.message;
-        notice.classList.add('error');
-        notice.hidden = false;
+    // ---------- settings forms ----------
+    const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+    function set(obj, path, val) {
+      const keys = path.split('.'); let o = obj;
+      for (const k of keys.slice(0, -1)) o = o[k] = o[k] || {};
+      o[keys.at(-1)] = val;
+    }
+    function fillForm(form) {
+      for (const input of form.querySelectorAll('[name]')) {
+        const v = get(settings, input.name);
+        if (input.type === 'checkbox') input.checked = Boolean(v); else input.value = v ?? '';
       }
     }
-    function renderLeads() {
-      const src = $('leadSource').value;
-      const q = $('leadSearch').value.trim().toLowerCase();
-      const rows = leads.filter(l => (!src || l.source === src) &&
-        (!q || [l.name, l.email, l.phone, l.service, l.notes].join(' ').toLowerCase().includes(q)));
-
-      const weekAgo = Date.now() - 7 * 864e5;
-      $('statLeads').textContent = leads.length;
-      $('statChat').textContent = leads.filter(l => l.source === 'chat').length;
-      $('statForm').textContent = leads.filter(l => l.source === 'contact_form').length;
-      $('statLeads7').textContent = leads.filter(l => Date.parse(l.timestamp) >= weekAgo).length;
-
-      $('leadRows').replaceChildren(...rows.map(l => {
-        const tr = el('tr');
-        const pill = l.source === 'chat' ? el('span', 'Chatbot', { class: 'pill chat' })
-                   : l.source === 'contact_form' ? el('span', 'Contact form', { class: 'pill form' })
-                   : el('span', l.source || '—', { class: 'pill' });
-        const phone = l.phone ? el('a', l.phone, { href: 'tel:' + l.phone.replace(/[^\d+]/g, '') }) : '';
-        const email = l.email ? el('a', l.email, { href: 'mailto:' + l.email }) : '';
-        tr.append(
-          cell('When', l.timestamp, 'nowrap'),
-          cell('Source', pill),
-          cell('Name', l.name),
-          cell('Phone', phone, 'nowrap'),
-          cell('Email', email),
-          cell('Interested in', l.service),
-          cell('Notes', l.notes)
-        );
-        return tr;
-      }));
-      $('leadEmpty').hidden = rows.length > 0;
+    function readForm(form) {
+      const out = {};
+      for (const input of form.querySelectorAll('[name]')) {
+        set(out, input.name, input.type === 'checkbox' ? input.checked : input.type === 'number' ? (input.value === '' ? null : Number(input.value)) : input.value);
+      }
+      return out;
     }
-    $('leadSource').addEventListener('change', renderLeads);
-    $('leadSearch').addEventListener('input', renderLeads);
-    $('refreshLeads').addEventListener('click', loadLeads);
+    async function saveSections(sections, data, msgId) {
+      setMsg(msgId, 'Saving…');
+      try {
+        for (const s of sections) {
+          const { saved } = await api('/admin/api/settings/' + s, { method: 'PUT', body: JSON.stringify(data[s]) });
+          settings[s] = saved;
+        }
+        setMsg(msgId, '✓ Saved — live on the website now', 'ok');
+        return true;
+      } catch (err) {
+        setMsg(msgId, err.message, 'error');
+        return false;
+      }
+    }
 
-    loadVisits();
+    let settingsPromise;
+    function loadSettings() {
+      settingsPromise ||= api('/admin/api/settings').then(d => {
+        settings = d.settings; seoPages = d.seoPages;
+        fillForm($('businessForm'));
+        fillForm($('trackingForm'));
+        renderSeoRows();
+        renderRedirects(settings.redirects);
+      }).catch(err => { settingsPromise = null; alert(err.message); });
+      return settingsPromise;
+    }
+
+    $('businessForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const d = readForm(e.target);
+      saveSections(['rates', 'childcare', 'business', 'recognition'], d, 'businessMsg');
+    });
+
+    function counter(input, max) {
+      const c = el('div', '', { class: 'count' });
+      const update = () => {
+        const len = (input.value || input.placeholder).length;
+        c.textContent = `${len} / ${max}${input.value ? '' : ' (built-in text)'}`;
+        c.classList.toggle('over', len > max);
+      };
+      input.addEventListener('input', update); update();
+      return c;
+    }
+    function renderSeoRows() {
+      $('seoRows').replaceChildren(...seoPages.map(p => {
+        const o = settings.seo.pages[p.slug] || {};
+        const row = el('div', null, { class: 'seo-row' });
+        const link = el('a', p.slug, { href: p.slug, target: '_blank', rel: 'noopener' });
+        const title = el('input', null, { 'data-slug': p.slug, 'data-field': 'title', placeholder: p.defaultTitle, 'aria-label': `Title for ${p.slug}` });
+        title.value = o.title || '';
+        const desc = el('textarea', null, { 'data-slug': p.slug, 'data-field': 'description', rows: 2, placeholder: p.defaultDescription, 'aria-label': `Description for ${p.slug}` });
+        desc.value = o.description || '';
+        row.append(link, el('label', 'Title', { class: 'field' }), title, counter(title, 60), el('label', 'Meta description'), desc, counter(desc, 160));
+        return row;
+      }));
+    }
+    $('seoForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const pages = {};
+      for (const input of $('seoRows').querySelectorAll('[data-slug]')) {
+        pages[input.dataset.slug] ||= {};
+        pages[input.dataset.slug][input.dataset.field] = input.value;
+      }
+      saveSections(['seo'], { seo: { pages } }, 'seoMsg');
+    });
+
+    $('trackingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      saveSections(['tracking'], readForm(e.target), 'trackingMsg');
+    });
+
+    function redirectRow(r = { from: '', to: '' }) {
+      const row = el('div', null, { class: 'redirect-row' });
+      const from = el('input', null, { class: 'mono', placeholder: '/old-page', 'aria-label': 'Redirect from' });
+      const to = el('input', null, { class: 'mono', placeholder: '/new-page', 'aria-label': 'Redirect to' });
+      from.value = r.from; to.value = r.to;
+      const del = el('button', '✕', { type: 'button', class: 'btn', 'aria-label': 'Remove redirect' });
+      del.addEventListener('click', () => row.remove());
+      row.append(from, el('span', '→', { class: 'arrow' }), to, del);
+      return row;
+    }
+    function renderRedirects(list) { $('redirectRows').replaceChildren(...list.map(redirectRow)); }
+    $('addRedirect').addEventListener('click', () => $('redirectRows').appendChild(redirectRow()));
+    $('redirectForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const list = [...$('redirectRows').children].map(row => {
+        const [from, to] = row.querySelectorAll('input');
+        return { from: from.value.trim(), to: to.value.trim() };
+      }).filter(r => r.from || r.to);
+      saveSections(['redirects'], { redirects: list }, 'redirectMsg');
+    });
+
+    init().catch(err => { if (err.message !== 'Logged out') alert(err.message); });
   </script>
 </body>
 </html>

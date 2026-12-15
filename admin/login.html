@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Login | Pocket Full of Help</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --green: #2E8A52; --green-dark: #1F6B3D; --text: #1A2E1A; --text-2: #4A5E4A; --border: #D8E8DC; --bg: #F8FBF8; --danger: #B42318; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+    form { width: 100%; max-width: 380px; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 32px 28px; box-shadow: 0 6px 28px rgba(27,111,203,0.08); }
+    img { height: 64px; display: block; margin: 0 auto 12px; }
+    h1 { font-size: 18px; text-align: center; margin-bottom: 24px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+    input { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 16px; }
+    input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+    button { width: 100%; font: inherit; font-weight: 600; padding: 12px; border: 0; border-radius: 999px; background: var(--green); color: #fff; cursor: pointer; }
+    button:hover { background: var(--green-dark); }
+    button:disabled { opacity: .6; cursor: default; }
+    .error { color: var(--danger); font-size: 14px; margin-bottom: 12px; text-align: center; }
+    .hint { color: var(--text-2); font-size: 12px; text-align: center; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <form id="login">
+    <img src="/pocket%20full%20logo.png" alt="Pocket Full of Help" />
+    <h1>Website admin</h1>
+    <div class="error" id="error" role="alert" hidden></div>
+    <label for="user">Username</label>
+    <input id="user" name="user" autocomplete="username" autocapitalize="none" required />
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required />
+    <button type="submit">Log in</button>
+    <p class="hint">Forgot your password? Contact Akash.</p>
+  </form>
+  <script>
+    const form = document.getElementById('login');
+    const error = document.getElementById('error');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = form.querySelector('button');
+      btn.disabled = true; error.hidden = true;
+      try {
+        const res = await fetch('/admin/login', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user: form.user.value, password: form.password.value })
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || (res.status === 429 ? 'Too many attempts. Try again in a few minutes.' : 'Login failed.'));
+        location.href = '/admin';
+      } catch (err) {
+        error.textContent = err.message; error.hidden = false;
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -2,18 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+{{#if tracking.gtmId}}
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-KBJD3GL6');</script>
+  })(window,document,'script','dataLayer','{{tracking.gtmId}}');</script>
   <!-- End Google Tag Manager -->
+  {{/if}}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Child Care, Errands &amp; Tax Help | Pocket Full of Help</title>
   <meta name="description" content="Pocket Full of Help offers in-home child care, errand running, and W-2 tax filing assistance in Oxford, Anniston, and nearby Eastern Alabama communities." />
   <link rel="canonical" href="https://www.pocketfullofhelp.com/" />
-  <meta name="google-site-verification" content="u1y1fNhIyc5DZtEW2GpBdGa5HSL9odzwsEWpDBPooE0" />
+  {{#if tracking.googleVerification}}<meta name="google-site-verification" content="{{tracking.googleVerification}}" />{{/if}}
 
   <meta name="DC.title" content="Pocket Full of Help" />
   <meta name="geo.region" content="US-AL" />
@@ -38,8 +40,8 @@
     "logo": "https://www.pocketfullofhelp.com/pocket%20full%20logo.png",
     "image": "https://www.pocketfullofhelp.com/pocket%20full%20logo.png",
     "description": "In-home child care, errand running, and W-2 tax preparation in Oxford, Anniston, and nearby Eastern Alabama communities.",
-    "telephone": "+1-256-530-9221",
-    "email": "contactpocketfullofhelp@gmail.com",
+    "telephone": "+1-{{business.phone}}",
+    "email": "{{business.email}}",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
@@ -65,14 +67,16 @@
   }
   </script>
 
+  {{#if tracking.clarityId}}
   <!-- Microsoft Clarity (chat window and contact form are masked via data-clarity-mask) -->
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zei6or0lgu");
+    })(window, document, "clarity", "script", "{{tracking.clarityId}}");
   </script>
+  {{/if}}
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -80,9 +84,11 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  {{#if tracking.gtmId}}
   <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KBJD3GL6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{tracking.gtmId}}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+  {{/if}}
   <a href="#home" class="skip-link">Skip to main content</a>
 
   <!-- NAV -->
@@ -97,9 +103,9 @@
         <li><a href="#services">Rates</a></li>
         <li><a href="#contact">Contact</a></li>
         <li>
-          <a href="tel:2565309221" class="nav-cta nav-cta--phone">
+          <a href="tel:{{business.phoneDigits}}" class="nav-cta nav-cta--phone">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            256-530-9221
+            {{business.phone}}
           </a>
         </li>
       </ul>
@@ -112,9 +118,9 @@
       <a href="#services">Services</a>
       <a href="#services">Rates</a>
       <a href="#contact">Contact</a>
-      <a href="tel:2565309221" class="mobile-menu-phone">
+      <a href="tel:{{business.phoneDigits}}" class="mobile-menu-phone">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        256-530-9221
+        {{business.phone}}
       </a>
     </div>
   </nav>
@@ -151,13 +157,13 @@
 
       <div class="hero-actions">
         <a href="#services" class="btn btn-primary">Explore Services</a>
-        <a href="tel:2565309221" class="btn btn-outline">📞 Book a Call</a>
+        <a href="tel:{{business.phoneDigits}}" class="btn btn-outline">📞 Book a Call</a>
       </div>
 
       <!-- Quick hours + location on home page -->
       <div class="hero-contact-strip">
         <div class="hcs-item">
-          <strong>🕗</strong><span>8am–10pm · Available for Emergency</span>
+          <strong>🕗</strong><span>{{business.hoursShort}}{{#if business.emergency}} · Available for Emergency{{/if}}</span>
         </div>
         <div class="hcs-divider"></div>
         <div class="hcs-item">
@@ -168,7 +174,7 @@
     <div class="hero-mosaic">
       <div class="mosaic-large">
         <img src="childcare.webp" alt="In-home child care in Oxford, AL" width="896" height="1200" fetchpriority="high" />
-        <div class="mosaic-label"><strong>Child Care</strong><span>In-home · Newborns to age 2</span></div>
+        <div class="mosaic-label"><strong>Child Care</strong><span>In-home{{#if childcare.ages}} · {{childcare.ages}}{{/if}}</span></div>
       </div>
       <div class="mosaic-col">
         <div class="mosaic-small">
@@ -177,7 +183,7 @@
         </div>
         <div class="mosaic-small">
           <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" alt="Tax Preparation" />
-          <div class="mosaic-label"><strong>Tax Preparation</strong><span>W-2 Returns · $75–$150</span></div>
+          <div class="mosaic-label"><strong>Tax Preparation</strong><span>W-2 Returns · {{rates.tax}}</span></div>
         </div>
       </div>
     </div>
@@ -212,8 +218,7 @@
           <p>Hi, I'm Tina! I started Pocket Full of Help because I know how overwhelming life gets for busy families and working individuals. My mission is simple — to take things off your plate so you can focus on what matters most.</p>
           <p>I bring 30 hours of professional daycare training, department head experience, CPR &amp; First Aid certification, and a track record of corporate errand work — all backed by a deep commitment to your trust.</p>
           <p>I'm also pursuing an accounting degree with a 4.0 GPA and hold an Alabama Notary Public Commission.</p>
-          <!-- TODO: replace href with the direct link to Tina's Influential Women feature -->
-          <a href="https://influentialwomen.com/" target="_blank" rel="noopener" class="recognition">
+          <a href="{{recognition.url}}" target="_blank" rel="noopener" class="recognition">
             <img src="influential-women-badge.webp" alt="Influential Women Verified badge" width="64" height="64" loading="lazy" />
             <span><strong>Featured in Influential Women</strong><span>Recognized as CEO / Owner of Pocket Full of Help, LLC · Read the feature →</span></span>
           </a>
@@ -268,15 +273,15 @@
           <h3>Child Care</h3>
           <p>Loving, one-on-one in-home care for your children. Tina comes to you — no drop-offs, no strangers, no stress.</p>
           <ul class="svc-list">
-            <li>Up to 4 hours per day</li>
-            <li>In-home — no transport needed</li>
+            <li>Up to {{childcare.maxHours}} hours per day</li>
+            {{#if childcare.dropoff}}<li>In-home care, plus drop-off &amp; pick-up</li>{{/if}}{{#unless childcare.dropoff}}<li>In-home — no transport needed</li>{{/unless}}
             <li>CPR &amp; First Aid certified</li>
           </ul>
           <a href="/in-home-child-care" class="svc-more">Learn more about in-home child care →</a>
           <div class="svc-footer">
             <div class="svc-price">
-              <span>$15–$22</span><small>per hour · 1 child</small>
-              <span>$18–$25</span><small>per hour · 2 children</small>
+              <span>{{rates.childcareOne}}</span><small>per hour · 1 child</small>
+              <span>{{rates.childcareTwo}}</span><small>per hour · 2 children</small>
             </div>
             <a href="#contact" class="btn btn-primary">Book Now</a>
           </div>
@@ -302,7 +307,7 @@
           <a href="/errand-running-service" class="svc-more">Learn more about errand running →</a>
           <div class="svc-footer">
             <div class="svc-price">
-              <span>$15–$22</span><small>per hour</small>
+              <span>{{rates.errands}}</span><small>per hour</small>
             </div>
             <a href="#contact" class="btn btn-primary">Book Now</a>
           </div>
@@ -327,7 +332,7 @@
           <a href="/w2-tax-filing" class="svc-more">Learn more about W-2 tax filing →</a>
           <div class="svc-footer">
             <div class="svc-price">
-              <span>$75–$150</span><small>flat fee · W-2 only</small>
+              <span>{{rates.tax}}</span><small>flat fee · W-2 only</small>
             </div>
             <a href="#contact" class="btn btn-primary">Book Now</a>
           </div>
@@ -370,8 +375,8 @@
           <a href="#contact" class="btn btn-primary">Book Your First Session</a>
           <div class="review-hours">
             <strong>Available Hours</strong>
-            <span>Monday – Sunday · 8:00am – 10:00pm</span>
-            <span class="emergency-tag">✓ Available for emergencies</span>
+            <span>{{business.hours}}</span>
+            {{#if business.emergency}}<span class="emergency-tag">✓ Available for emergencies</span>{{/if}}
           </div>
         </div>
       </div>
@@ -390,19 +395,19 @@
             <p>Fill out the form and I'll get back to you promptly — or reach out directly below. I'd love to hear from you!</p>
           </div>
           <div class="contact-details">
-            <a href="tel:2565309221" class="contact-item">
+            <a href="tel:{{business.phoneDigits}}" class="contact-item">
               <span class="contact-icon" aria-hidden="true">📞</span>
-              <div><strong>Call or Text</strong><span>256-530-9221</span></div>
+              <div><strong>Call or Text</strong><span>{{business.phone}}</span></div>
             </a>
-            <a href="https://wa.me/12057232082" target="_blank" class="contact-item">
+            <a href="https://wa.me/{{business.whatsappDigits}}" target="_blank" class="contact-item">
               <span class="contact-icon contact-icon--whatsapp">
                 <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.55 1.36 5.09L2.05 22l5.18-1.36c1.46.8 3.1 1.22 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7.01A9.86 9.86 0 0012.05 2zm5.84 14.21c-.24.68-1.4 1.32-1.94 1.4-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.6-2.91-1.26-4.81-4.18-4.96-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.15.32-.3.49-.15.17-.31.39-.45.52-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.13.07.74-.17 1.42z"/></svg>
               </span>
-              <div><strong>WhatsApp</strong><span>205-723-2082</span></div>
+              <div><strong>WhatsApp</strong><span>{{business.whatsapp}}</span></div>
             </a>
-            <a href="mailto:contactpocketfullofhelp@gmail.com" class="contact-item">
+            <a href="mailto:{{business.email}}" class="contact-item">
               <span class="contact-icon" aria-hidden="true">✉️</span>
-              <div><strong>Email</strong><span>contactpocketfullofhelp@gmail.com</span></div>
+              <div><strong>Email</strong><span>{{business.email}}</span></div>
             </a>
             <a href="https://www.facebook.com/people/Pocket-Full-of-Help/61573014991986/" target="_blank" class="contact-item">
               <span class="contact-icon" aria-hidden="true">📘</span>
@@ -410,7 +415,7 @@
             </a>
             <div class="contact-item">
               <span class="contact-icon" aria-hidden="true">📍</span>
-              <div><strong>Service Area</strong><span>Oxford, Anniston, Lincoln, Jacksonville &amp; nearby Eastern AL</span></div>
+              <div><strong>Service Area</strong><span>{{business.serviceAreas}} &amp; nearby Eastern AL</span></div>
             </div>
           </div>
         </div>
@@ -460,7 +465,7 @@
           <a href="/childcare-anniston-al">Childcare in Anniston</a>
           <a href="/childcare-weaver-al">Childcare in Weaver</a>
         </nav>
-        <a href="https://influentialwomen.com/" target="_blank" rel="noopener" class="footer-recognition">
+        <a href="{{recognition.url}}" target="_blank" rel="noopener" class="footer-recognition">
           <img src="influential-women-badge.webp" alt="Influential Women Verified" width="48" height="48" loading="lazy" />
           <span>Tina Shrake · Featured in Influential Women</span>
         </a>
@@ -475,7 +480,7 @@
     <a href="https://www.facebook.com/people/Pocket-Full-of-Help/61573014991986/" target="_blank" class="facebook-launcher" aria-label="Visit our Facebook page" title="Visit our Facebook page">
       <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
     </a>
-    <a href="https://wa.me/12057232082" target="_blank" class="whatsapp-launcher" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <a href="https://wa.me/{{business.whatsappDigits}}" target="_blank" class="whatsapp-launcher" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
       <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.55 1.36 5.09L2.05 22l5.18-1.36c1.46.8 3.1 1.22 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7.01A9.86 9.86 0 0012.05 2zm5.84 14.21c-.24.68-1.4 1.32-1.94 1.4-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.6-2.91-1.26-4.81-4.18-4.96-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.15.32-.3.49-.15.17-.31.39-.45.52-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.13.07.74-.17 1.42z"/></svg>
     </a>
     <div class="chat-launcher" id="chatLauncher">

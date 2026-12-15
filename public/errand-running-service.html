@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+{{#if tracking.gtmId}}
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-KBJD3GL6');</script>
+  })(window,document,'script','dataLayer','{{tracking.gtmId}}');</script>
   <!-- End Google Tag Manager -->
+  {{/if}}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Feeling Overwhelmed? Let Pocket Full of Help Run Errands</title>
   <meta name="description" content="Too many errands and too little time? Let Pocket Full of Help handle grocery shopping, prescription pickups, and daily tasks in Oxford, Weaver, and Eastaboga." />
@@ -55,7 +57,7 @@
         "@type": "LocalBusiness",
         "name": "Pocket Full of Help",
         "url": "https://www.pocketfullofhelp.com/",
-        "telephone": "+1-256-530-9221",
+        "telephone": "+1-{{business.phone}}",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Oxford",
@@ -105,7 +107,7 @@
           "name": "How much does an errand running service cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pocket Full of Help charges $15 to $22 per hour for errand assistance, making everyday support easier to fit into your schedule and budget."
+            "text": "Pocket Full of Help charges {{rates.errandsTo}} per hour for errand assistance, making everyday support easier to fit into your schedule and budget."
           }
         },
         {
@@ -130,14 +132,16 @@
 }
   </script>
 
+  {{#if tracking.clarityId}}
   <!-- Microsoft Clarity (chat window and contact form are masked via data-clarity-mask) -->
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zei6or0lgu");
+    })(window, document, "clarity", "script", "{{tracking.clarityId}}");
   </script>
+  {{/if}}
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -145,9 +149,11 @@
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
+  {{#if tracking.gtmId}}
   <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KBJD3GL6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{tracking.gtmId}}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+  {{/if}}
   <a href="#main" class="skip-link">Skip to main content</a>
 
   <!-- NAV -->
@@ -162,9 +168,9 @@
         <li><a href="/#services">Rates</a></li>
         <li><a href="/#contact">Contact</a></li>
         <li>
-          <a href="tel:2565309221" class="nav-cta nav-cta--phone">
+          <a href="tel:{{business.phoneDigits}}" class="nav-cta nav-cta--phone">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            256-530-9221
+            {{business.phone}}
           </a>
         </li>
       </ul>
@@ -177,9 +183,9 @@
       <a href="/#services">Services</a>
       <a href="/#services">Rates</a>
       <a href="/#contact">Contact</a>
-      <a href="tel:2565309221" class="mobile-menu-phone">
+      <a href="tel:{{business.phoneDigits}}" class="mobile-menu-phone">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        256-530-9221
+        {{business.phone}}
       </a>
     </div>
   </nav>
@@ -198,7 +204,7 @@
           <p class="page-lead">Between work deadlines, grocery shopping, prescription pickups, family responsibilities, and unexpected tasks, your day can fill up before you even get a chance to catch your breath. You may have a long list of things to do, but finding the time to complete them all is another challenge.</p>
           <div class="hero-actions">
             <a href="/#contact" class="btn btn-primary">Get in Touch</a>
-            <a href="tel:2565309221" class="btn btn-outline">📞 256-530-9221</a>
+            <a href="tel:{{business.phoneDigits}}" class="btn btn-outline">📞 {{business.phone}}</a>
           </div>
         </div>
         <div class="page-hero-image">
@@ -218,7 +224,7 @@
         <p>You might need groceries before dinner, a prescription picked up, or an important package handled. Each task may seem simple on its own, but together, they can take hours out of your day.</p>
         <p>For working professionals, busy parents, and individuals managing multiple responsibilities, these everyday demands can become exhausting.</p>
         <p>That's where an errand running service in Oxford can make a real difference. Instead of rearranging your schedule around every small responsibility, you can count on Tina to handle selected errands for you.</p>
-        <p>Whether you need help with a few quick tasks or several hours of assistance, we offer flexible support for up to 8 hours a day. Families who need an extra hand can also benefit from convenient drop-off and pick-up services.</p>
+        <p>Whether you need help with a few quick tasks or several hours of assistance, we offer flexible support for up to {{childcare.maxHours}} hours a day.{{#if childcare.dropoff}} Families who need an extra hand can also benefit from convenient drop-off and pick-up services.{{/if}}</p>
         <p>Our goal is simple: take some of the pressure off your shoulders without making your day more complicated.</p>
 
         <h2>Everyday Errands We Can Take Off Your List</h2>
@@ -245,7 +251,7 @@
           <li>Personalized assistance based on your errand needs.</li>
           <li>A friendly, dependable, and professional approach.</li>
           <li>Experience handling corporate errands and everyday responsibilities.</li>
-          <li>Flexible support at $15 to $22 per hour.</li>
+          <li>Flexible support at {{rates.errandsTo}} per hour.</li>
         </ul>
 
         <h2>Get Your Time Back With a Little Extra Help!</h2>
@@ -268,12 +274,12 @@
               <p>"Tina is great. The kids liked her from the start."</p>
               <small>Jeremy P. · Care.com</small>
             </div>
-            <a href="https://influentialwomen.com/" target="_blank" rel="noopener" class="aside-recognition">
+            <a href="{{recognition.url}}" target="_blank" rel="noopener" class="aside-recognition">
               <img src="/influential-women-badge.webp" alt="Influential Women Verified badge" width="44" height="44" loading="lazy" />
               <span><strong>Featured in Influential Women</strong>CEO / Owner, Pocket Full of Help, LLC</span>
             </a>
             <a href="/#contact" class="btn btn-primary btn-full">Contact Tina</a>
-            <a href="tel:2565309221" class="aside-phone">or call 256-530-9221</a>
+            <a href="tel:{{business.phoneDigits}}" class="aside-phone">or call {{business.phone}}</a>
           </div>
         </aside>
       </div>
@@ -293,7 +299,7 @@
         </details>
         <details class="faq-item">
           <summary>How much does an errand running service cost?</summary>
-          <p>Pocket Full of Help charges $15 to $22 per hour for errand assistance, making everyday support easier to fit into your schedule and budget.</p>
+          <p>Pocket Full of Help charges {{rates.errandsTo}} per hour for errand assistance, making everyday support easier to fit into your schedule and budget.</p>
         </details>
         <details class="faq-item">
           <summary>Can I hire someone for grocery shopping and prescription pickups?</summary>
@@ -310,10 +316,10 @@
     <section class="cta-band">
       <div class="cta-band-inner">
         <h2>Ready to get some help?</h2>
-        <p>Available Monday – Sunday, 8:00am – 10:00pm, and for emergencies.</p>
+        <p>Available {{business.hours}}{{#if business.emergency}}, and for emergencies{{/if}}.</p>
         <div class="cta-band-actions">
           <a href="/#contact" class="btn btn-primary">Send a Message</a>
-          <a href="tel:2565309221" class="btn btn-outline">📞 Call or Text</a>
+          <a href="tel:{{business.phoneDigits}}" class="btn btn-outline">📞 Call or Text</a>
         </div>
       </div>
     </section>
@@ -349,7 +355,7 @@
           <a href="/childcare-anniston-al">Childcare in Anniston</a>
           <a href="/childcare-weaver-al">Childcare in Weaver</a>
         </nav>
-        <a href="https://influentialwomen.com/" target="_blank" rel="noopener" class="footer-recognition">
+        <a href="{{recognition.url}}" target="_blank" rel="noopener" class="footer-recognition">
           <img src="/influential-women-badge.webp" alt="Influential Women Verified" width="48" height="48" loading="lazy" />
           <span>Tina Shrake · Featured in Influential Women</span>
         </a>
@@ -364,7 +370,7 @@
     <a href="https://www.facebook.com/people/Pocket-Full-of-Help/61573014991986/" target="_blank" class="facebook-launcher" aria-label="Visit our Facebook page" title="Visit our Facebook page">
       <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
     </a>
-    <a href="https://wa.me/12057232082" target="_blank" class="whatsapp-launcher" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <a href="https://wa.me/{{business.whatsappDigits}}" target="_blank" class="whatsapp-launcher" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
       <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.55 1.36 5.09L2.05 22l5.18-1.36c1.46.8 3.1 1.22 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7.01A9.86 9.86 0 0012.05 2zm5.84 14.21c-.24.68-1.4 1.32-1.94 1.4-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.6-2.91-1.26-4.81-4.18-4.96-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.15.32-.3.49-.15.17-.31.39-.45.52-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.13.07.74-.17 1.42z"/></svg>
     </a>
     <div class="chat-launcher" id="chatLauncher">

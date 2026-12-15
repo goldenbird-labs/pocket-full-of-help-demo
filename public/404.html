@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+{{#if tracking.gtmId}}
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-KBJD3GL6');</script>
+  })(window,document,'script','dataLayer','{{tracking.gtmId}}');</script>
   <!-- End Google Tag Manager -->
+  {{/if}}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page Not Found | Pocket Full of Help</title>
   <meta name="robots" content="noindex" />
@@ -18,14 +20,16 @@
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
+  {{#if tracking.gtmId}}
   <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KBJD3GL6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{tracking.gtmId}}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+  {{/if}}
   <main class="simple-page">
     <a href="/" class="simple-page-logo"><img src="/pocket%20full%20logo.png" alt="Pocket Full of Help home" /></a>
     <div class="simple-page-code" aria-hidden="true">404</div>
     <h1 class="section-title">This page <span class="accent-text">doesn't exist</span></h1>
-    <p>The link may be old or mistyped. Head back home to see my childcare, errand, and tax prep services — or reach me directly at <a href="tel:2565309221">256-530-9221</a>.</p>
+    <p>The link may be old or mistyped. Head back home to see my childcare, errand, and tax prep services — or reach me directly at <a href="tel:{{business.phoneDigits}}">{{business.phone}}</a>.</p>
     <div class="simple-page-actions">
       <a href="/" class="btn btn-primary">Go to Homepage</a>
       <a href="/#contact" class="btn btn-outline">Contact Tina</a>
