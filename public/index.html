@@ -53,12 +53,6 @@
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 33.619279, "longitude": -85.833648 },
     "areaServed": ["Oxford, AL", "Anniston, AL", "Lincoln, AL", "Jacksonville, AL"],
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "08:00",
-      "closes": "22:00"
-    },
     "founder": {
       "@type": "Person",
       "name": "Tina Shrake",
@@ -295,7 +289,7 @@
         <div class="svc-body">
           <div class="svc-num">01</div>
           <h3>Child Care</h3>
-          <p>Loving, one-on-one in-home care for your children. Tina comes to you — no drop-offs, no strangers, no stress.</p>
+          <p>Loving, one-on-one in-home care for your children. {{#if childcare.dropoff}}Tina comes to you, and can handle drop-off &amp; pick-up too — no strangers, no stress.{{/if}}{{#unless childcare.dropoff}}Tina comes to you — no drop-offs, no strangers, no stress.{{/unless}}</p>
           <ul class="svc-list">
             <li>Up to {{childcare.maxHours}} hours per day</li>
             {{#if childcare.dropoff}}<li>In-home care, plus drop-off &amp; pick-up</li>{{/if}}{{#unless childcare.dropoff}}<li>In-home — no transport needed</li>{{/unless}}
@@ -522,7 +516,7 @@
         <strong>Ask Tina</strong>
         <small>Usually replies instantly</small>
       </div>
-      <button class="chatbot-close" id="chatbotClose" aria-label="Close chat">✕</button>
+      <button class="chatbot-close" id="chatbotClose" aria-label="Close chat"><span aria-hidden="true">✕</span> Close</button>
     </div>
     <div class="chatbot-messages" id="chatMessages" aria-live="polite" aria-atomic="false" aria-label="Chat messages">
       <div class="msg bot">

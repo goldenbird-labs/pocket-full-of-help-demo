@@ -861,3 +861,20 @@ body::after {
 }
 .mobile-menu a.mobile-menu-sub { padding-left: 14px; }
 .mobile-menu a[aria-current="page"] { color: var(--green-dark); font-weight: 700; }
+
+/* ===== CHAT: easy to close ===== */
+.chatbot-close {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+  padding: 8px 14px; min-height: 40px; border-radius: 999px;
+  background: var(--white); border: 1px solid var(--blue-border);
+  color: var(--text); font: inherit; font-size: 14px; font-weight: 600;
+}
+.chatbot-close:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.chatbot-close:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+/* never taller than the screen, so the header and Close button stay visible */
+.chatbot { max-height: min(560px, calc(100dvh - 130px)); }
+.chat-launcher.is-open { background: var(--text); box-shadow: 0 8px 28px rgba(26,46,26,0.35); }
+@media (max-width: 768px) {
+  .chatbot { max-height: calc(100dvh - 100px); }
+  .chat-launcher.is-open .chat-launcher-icon { font-size: 18px; font-weight: 700; }
+}

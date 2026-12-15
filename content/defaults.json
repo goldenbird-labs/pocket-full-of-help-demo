@@ -17,6 +17,7 @@
   "childcare": {
     "maxHours": 4,
     "dropoff": false,
+    "dropoffNote": "",
     "ages": "Newborns to age 2"
   },
   "recognition": {

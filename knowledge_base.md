@@ -26,9 +26,8 @@
 - Previously worked corporately as an errand runner
 
 ### Hours
-- Monday – Sunday, 8:00am – 10:00pm
+- See CURRENT BUSINESS FACTS (kept up to date from the website admin)
 - Flexible scheduling to fit busy professionals' lives
-- Available for emergency situations outside normal hours
 
 ### Tagline
 *"Running out of time? Juggling too much? Pocket Full of Help is here for you!"*
@@ -57,20 +56,20 @@
 
 ### 3.1 Child Care
 
-**Description:** Reliable, loving in-home care for newborns to 2-year-olds.
+**Description:** Reliable, loving one-on-one childcare in the family's home.
 
 **Details:**
 - In-home care (caregiver comes to your home)
-- Up to 4 hours daily
-- One-on-one attention for infants and toddlers
-- Children stay in their familiar home environment — no transport needed
+- Ages, maximum hours per day, and drop-off/pick-up availability: See CURRENT BUSINESS FACTS (kept up to date from the website admin)
+- One-on-one attention
+- Children stay in their familiar home environment
 
 **Qualifications:**
 - 30 hours training at Kingwood Christian Childhood Center
 - CPR, AED, and First Aid certified
 - Daycare department head experience
 
-**Best for:** Parents with infants and toddlers needing part-time, in-home childcare
+**Best for:** Busy and working parents needing flexible, in-home childcare
 
 ---
 
@@ -105,12 +104,7 @@
 
 ## 4. Pricing
 
-| Service | Rate |
-|---|---|
-| Child Care — 1 child | $15–$22 |
-| Child Care — 2 children | $18–$25 |
-| Errand Running | $15–$22 per hour |
-| Tax Preparation (W-2 only) | $75–$150 |
+Current rates for every service: See CURRENT BUSINESS FACTS (kept up to date from the website admin).
 
 > *"All prices are typical, standard prices but we are willing to work with you and your personal situation."* — Tina
 
@@ -120,11 +114,8 @@
 
 | Detail | Information |
 |---|---|
-| **Phone** | 256-530-9221 |
-| **WhatsApp** | 205-723-2082 |
-| **Email** | contactpocketfullofhelp@gmail.com |
+| **Phone, WhatsApp, email** | See CURRENT BUSINESS FACTS (kept up to date from the website admin) |
 | **Facebook** | https://www.facebook.com/people/Pocket-Full-of-Help/61573014991986/ |
-| **Hours** | Monday – Sunday, 8:00am – 10:00pm (flexible, available for emergencies) |
 | **Booking** | Call, email, or fill out the contact form on the website |
 
 ### Contact Form Fields
@@ -145,20 +136,11 @@
 
 ## 7. Common Q&A
 
-**Q: What ages do you provide childcare for?**
-A: Newborns up to 2 years old.
-
 **Q: Do you come to my home or do I bring my child somewhere?**
-A: Tina comes to your home — in-home care only.
-
-**Q: How many hours per day can you provide childcare?**
-A: Up to 4 hours per day.
+A: Tina comes to your home. Whether she also offers drop-off and pick-up is in the CURRENT BUSINESS FACTS.
 
 **Q: Are you CPR certified?**
 A: Yes, Tina is CPR, AED, and First Aid certified.
-
-**Q: What are your hours?**
-A: Monday through Sunday, 8:00am to 10:00pm, with flexible scheduling. Tina is also available for emergency situations outside normal hours.
 
 **Q: Do you have any reviews?**
 A: Yes! Tina has a 5.0-star review on Care.com from Jeremy P., who said: "Tina is great. The kids liked her from the start. She communicates well and shows up early. She goes above and beyond to ensure everything runs smooth."
@@ -169,20 +151,11 @@ A: Grocery shopping, prescription pickups, mail/package handling, and business e
 **Q: Do you do taxes for self-employed people?**
 A: No — tax prep is for W-2 income only.
 
-**Q: How much does childcare cost?**
-A: $15–$22 for one child, $18–$25 for two children. Tina is willing to work with your situation.
-
-**Q: How much do errands cost?**
-A: $15–$22 per hour.
-
-**Q: How much does tax preparation cost?**
-A: $75–$150 for individual W-2 returns.
-
-**Q: Where do you serve?**
-A: Oxford, Anniston, Lincoln, Jacksonville, and nearby Eastern Alabama communities.
+**Q: How much do your services cost? What ages, hours, and areas do you cover?**
+A: Use the CURRENT BUSINESS FACTS for rates, ages, hours, drop-off/pick-up, and service areas. Tina is willing to work with your situation on price.
 
 **Q: How do I book a service?**
-A: Call or text 256-530-9221, message on WhatsApp at 205-723-2082, email contactpocketfullofhelp@gmail.com, or use the contact form on the website.
+A: Call or text, message on WhatsApp, email, or use the contact form on the website (numbers and email are in the CURRENT BUSINESS FACTS).
 
 ---
 

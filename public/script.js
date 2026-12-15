@@ -107,11 +107,30 @@ const sendBtn = document.getElementById('chatSend');
 // Conversation history for GPT (maintains context)
 const conversationHistory = [];
 
-launcher.addEventListener('click', () => {
-  chatbot.classList.add('open');
-  inputEl.focus();
+// Open/close: the "Ask Tina" bubble toggles, the Close button, Escape, or a tap
+// outside the chat window all close it.
+const launcherIcon = launcher.querySelector('.chat-launcher-icon');
+const launcherLabel = launcher.querySelector('.chat-launcher-label');
+function setChatOpen(open) {
+  chatbot.classList.toggle('open', open);
+  launcher.classList.toggle('is-open', open);
+  launcher.setAttribute('aria-expanded', open);
+  launcherIcon.textContent = open ? '✕' : '💬';
+  launcherLabel.textContent = open ? 'Close chat' : 'Ask Tina';
+  if (open) inputEl.focus();
+}
+launcher.setAttribute('role', 'button');
+launcher.setAttribute('tabindex', '0');
+launcher.setAttribute('aria-controls', 'chatbot');
+launcher.setAttribute('aria-expanded', 'false');
+launcher.addEventListener('click', e => { e.stopPropagation(); setChatOpen(!chatbot.classList.contains('open')); });
+launcher.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); launcher.click(); } });
+closeBtn.addEventListener('click', () => { setChatOpen(false); launcher.focus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && chatbot.classList.contains('open')) { setChatOpen(false); launcher.focus(); } });
+document.addEventListener('click', e => {
+  // e.target.isConnected: suggestion chips remove themselves when clicked; don't treat that as "outside"
+  if (chatbot.classList.contains('open') && e.target.isConnected && !chatbot.contains(e.target)) setChatOpen(false);
 });
-closeBtn.addEventListener('click', () => chatbot.classList.remove('open'));
 
 function addMessage(text, sender) {
   const div = document.createElement('div');
