@@ -215,6 +215,8 @@ app.use((req, res, next) => {
   next()
 })
 
+app.get('/favicon.ico', (req, res) => res.type('png').sendFile(path.join(PUBLIC_DIR, 'favicon.png'), { maxAge: '7d' }))
+
 app.use(visitLogger)
 
 // HTML pages are rendered with the current settings (rates, contact info, SEO tags).
