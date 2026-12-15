@@ -26,7 +26,8 @@ app.set('trust proxy', process.env.TRUST_PROXY ? Number(process.env.TRUST_PROXY)
 
 app.use((req, res, next) => {
   const host = (req.headers.host || '').split(':')[0].toLowerCase()
-  if (host === BARE_HOST) {
+  // Only when the canonical host is the www form; otherwise this would redirect to itself.
+  if (BARE_HOST !== CANONICAL_HOST && host === BARE_HOST) {
     return res.redirect(301, `https://${CANONICAL_HOST}${req.originalUrl}`)
   }
   next()
