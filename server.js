@@ -5,7 +5,7 @@ const path = require('path')
 const { getChatReply } = require('./lib/chat')
 const { captureLead } = require('./lib/leads')
 const { rateLimit } = require('./lib/rateLimit')
-const { visitLogger, readVisits } = require('./lib/visits')
+const { visitLogger, readVisits, PERSISTENT_STORAGE } = require('./lib/visits')
 const { listLeads, updateLead, STATUSES } = require('./lib/leadStore')
 const { getSettings, updateSection, canEdit, ValidationError, SECTION_ROLES } = require('./lib/settings')
 const { renderPage, hasPage, seoPages } = require('./lib/render')
@@ -71,7 +71,7 @@ app.get('/admin/api/me', auth.requireRole(...ANY), (req, res) => {
     ...req.session,
     canEdit: Object.fromEntries(Object.keys(SECTION_ROLES).map(s => [s, canEdit(req.session.role, s)])),
     canSeeLeads: LEADS.includes(req.session.role),
-    persistentStorage: Boolean(process.env.DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH)
+    persistentStorage: PERSISTENT_STORAGE
   })
 })
 
