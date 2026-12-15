@@ -57,6 +57,17 @@ app.get('/admin/api/leads', adminAuth, async (req, res) => {
 })
 
 // ----- Public site -----
+// One URL per page: /page.html -> /page and /index.html -> /, so search engines
+// don't see duplicates. /404 is only ever served with a 404 status.
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next()
+  const query = req.originalUrl.slice(req.path.length)
+  if (req.path === '/index.html') return res.redirect(301, '/' + query)
+  if (req.path.endsWith('.html')) return res.redirect(301, req.path.slice(0, -5) + query)
+  if (req.path === '/404') return res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html'))
+  next()
+})
+
 app.use(visitLogger)
 express.static.mime.define({ 'image/avif': ['avif'], 'image/webp': ['webp'] })
 app.use(express.static(PUBLIC_DIR, { extensions: ['html'] }))

@@ -20,8 +20,8 @@ mobileMenu.querySelectorAll('a').forEach(a =>
   })
 );
 
-// ===== CONTACT FORM =====
-document.getElementById('contactForm').addEventListener('submit', async (e) => {
+// ===== CONTACT FORM (homepage only) =====
+document.getElementById('contactForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target;
   const btn = form.querySelector('button[type="submit"]');
