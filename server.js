@@ -5,7 +5,7 @@ const path = require('path')
 const { getChatReply } = require('./lib/chat')
 const { captureLead } = require('./lib/leads')
 const { rateLimit } = require('./lib/rateLimit')
-const { visitLogger, readVisits, PERSISTENT_STORAGE } = require('./lib/visits')
+const { visitLogger, readVisits, PERSISTENT_STORAGE, STORAGE_INFO } = require('./lib/visits')
 const { listLeads, updateLead, STATUSES } = require('./lib/leadStore')
 const { getSettings, updateSection, canEdit, ValidationError, SECTION_ROLES } = require('./lib/settings')
 const { renderPage, hasPage, seoPages } = require('./lib/render')
@@ -71,7 +71,8 @@ app.get('/admin/api/me', auth.requireRole(...ANY), (req, res) => {
     ...req.session,
     canEdit: Object.fromEntries(Object.keys(SECTION_ROLES).map(s => [s, canEdit(req.session.role, s)])),
     canSeeLeads: LEADS.includes(req.session.role),
-    persistentStorage: PERSISTENT_STORAGE
+    persistentStorage: PERSISTENT_STORAGE,
+    ...(req.session.role === 'admin' ? { storage: STORAGE_INFO } : {})
   })
 })
 

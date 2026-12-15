@@ -328,6 +328,13 @@
       me = await api('/admin/api/me');
       $('whoami').textContent = `Logged in as ${me.label}`;
       $('storageWarn').hidden = me.persistentStorage || me.role !== 'admin';
+      if (me.storage) {
+        const d = el('div', null, { class: 'mono', style: 'margin-top:8px;font-size:12px;line-height:1.6' });
+        d.append(el('div', `Using: ${me.storage.using} (${me.storage.source})`));
+        for (const t of me.storage.tried) d.append(el('div', `Tried ${t.source}: ${t.dir} → ${t.error}`));
+        d.append(el('div', `App folder: ${me.storage.appDir} · Home folder: ${me.storage.homeDir}`));
+        $('storageWarn').appendChild(d);
+      }
       const visible = TABS.filter(t => t.show());
       for (const t of visible) {
         const b = el('button', t.label, { class: 'tab', role: 'tab', id: 'tab-' + t.id, 'aria-controls': 'panel-' + t.id });
