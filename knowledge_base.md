@@ -8,11 +8,16 @@
 ## 1. About the Business
 
 **Business Name:** Pocket Full of Help
-**Owner/Founder:** Tina
+**Owner/Founder:** Tina Shrake (CEO / Owner)
 **Location:** Oxford, Alabama, USA
 **Service Area:** Oxford, Anniston, Lincoln, Jacksonville, and nearby Eastern Alabama communities
 
 ### About Tina
+- Full name: Tina Shrake, Chief Executive Officer / Owner of Pocket Full of Help, LLC
+- Featured in Influential Women (December 2026), a professional media platform and print magazine that highlights women leaders — recognized as an Influential Women Verified business owner
+- 20+ years of experience in administrative and financial operations across healthcare, childcare, and business operations
+- Pursuing an accounting degree with a 4.0 GPA
+- Holds an Alabama Notary Public Commission
 - 30 hours of daycare and child safety training at Kingwood Christian Childhood Center in Alabaster
 - Experience as a department head in a daycare setting
 - CPR, AED, and First Aid certified
@@ -182,3 +187,6 @@ A: Call or text 256-530-9221, message on WhatsApp at 205-723-2082, email contact
 ---
 
 *Compiled from pocketfullofhelp.com — June 2026*
+
+**Q: Has Tina received any recognition?**
+A: Yes! Tina was featured in Influential Women in December 2026, a professional media platform and print magazine that highlights women making advances in their fields.

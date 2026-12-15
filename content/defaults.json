@@ -1,0 +1,36 @@
+{
+  "business": {
+    "phone": "256-530-9221",
+    "whatsapp": "205-723-2082",
+    "email": "contactpocketfullofhelp@gmail.com",
+    "hours": "Monday – Sunday, 8:00am – 10:00pm",
+    "hoursShort": "8am–10pm",
+    "emergency": true,
+    "serviceAreas": "Oxford, Anniston, Lincoln, Jacksonville"
+  },
+  "rates": {
+    "childcareOne": { "min": 15, "max": 22 },
+    "childcareTwo": { "min": 18, "max": 25 },
+    "errands": { "min": 15, "max": 22 },
+    "tax": { "min": 75, "max": 150 }
+  },
+  "childcare": {
+    "maxHours": 4,
+    "dropoff": false,
+    "ages": "Newborns to age 2"
+  },
+  "recognition": {
+    "url": "https://influentialwomen.com/"
+  },
+  "seo": {
+    "pages": {}
+  },
+  "tracking": {
+    "gtmId": "GTM-KBJD3GL6",
+    "clarityId": "zei6or0lgu",
+    "googleVerification": "u1y1fNhIyc5DZtEW2GpBdGa5HSL9odzwsEWpDBPooE0",
+    "headHtml": "",
+    "bodyHtml": ""
+  },
+  "redirects": []
+}
