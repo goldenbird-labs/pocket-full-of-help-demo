@@ -20,8 +20,8 @@ const BARE_HOST = CANONICAL_HOST.replace(/^www\./, '')
 
 const app = express()
 
-// Railway sits behind one proxy; this makes req.ip the visitor's real IP for rate
-// limiting and the visitor log. Override with TRUST_PROXY if the host differs (e.g. Hostinger).
+// The host (Hostinger/Railway) sits behind one proxy; this makes req.ip the visitor's real IP for rate
+// limiting and the visitor log. Override with TRUST_PROXY if visitor IPs look wrong.
 app.set('trust proxy', process.env.TRUST_PROXY ? Number(process.env.TRUST_PROXY) : 1)
 
 app.use((req, res, next) => {
