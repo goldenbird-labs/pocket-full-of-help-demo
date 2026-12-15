@@ -44,7 +44,7 @@ const adminPage = file => (req, res) => {
 
 app.get('/admin/login', auth.adminEnabled, adminPage('login.html'))
 
-app.post('/admin/login', auth.adminEnabled, rateLimit({ windowMs: 15 * 60 * 1000, max: 10 }), (req, res) => {
+app.post('/admin/login', auth.adminEnabled, rateLimit({ windowMs: 15 * 60 * 1000, max: 10, failuresOnly: true, message: 'Too many wrong passwords. Please wait 15 minutes and try again.' }), (req, res) => {
   const { user, password } = req.body || {}
   const account = typeof user === 'string' && typeof password === 'string'
     ? auth.checkLogin(user.trim().toLowerCase(), password) : null
