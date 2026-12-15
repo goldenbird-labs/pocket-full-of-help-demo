@@ -32,6 +32,16 @@ function closeDropdowns(except) {
 }
 dropdowns.forEach(d => {
   const btn = d.querySelector('.nav-dropdown-toggle');
+  // Moving the pointer onto a menu closes any other menu that was clicked open.
+  d.addEventListener('mouseenter', () => {
+    closeDropdowns(d);
+    const active = document.activeElement;
+    if (active && active !== btn && active.closest('.nav-dropdown') && !d.contains(active)) active.blur();
+  });
+  // Leaving a menu that was opened by click closes it too.
+  d.addEventListener('mouseleave', () => {
+    if (d.classList.contains('open')) { d.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
   btn.addEventListener('click', e => {
     e.stopPropagation();
     const open = !d.classList.contains('open');

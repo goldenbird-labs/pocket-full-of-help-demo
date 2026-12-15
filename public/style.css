@@ -845,10 +845,12 @@ body::after {
 }
 /* invisible bridge so the menu doesn't close while the pointer moves down to it */
 .nav-submenu::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
-.nav-dropdown:hover .nav-submenu, .nav-dropdown:focus-within .nav-submenu, .nav-dropdown.open .nav-submenu {
+.nav-dropdown:hover .nav-submenu, .nav-dropdown:has(:focus-visible) .nav-submenu, .nav-dropdown.open .nav-submenu {
   opacity: 1; visibility: visible; transform: translate(-50%, 0);
 }
 .nav-dropdown:hover .nav-dropdown-toggle span, .nav-dropdown.open .nav-dropdown-toggle span { transform: rotate(180deg); }
+/* while one menu is clicked open, hovering the other doesn't also open it */
+.nav-links:has(.nav-dropdown.open) .nav-dropdown:not(.open):hover .nav-submenu { opacity: 0; visibility: hidden; }
 .nav-submenu a { display: block; padding: 10px 14px; border-radius: 10px; white-space: nowrap; font-size: 15px; }
 .nav-submenu a:hover, .nav-submenu a:focus-visible { background: var(--blue-pale); color: var(--blue); }
 .nav-submenu a[aria-current="page"] { background: var(--green-pale); color: var(--green-dark); font-weight: 600; }
